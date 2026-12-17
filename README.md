@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/banner-top.gif" width="100%" alt="re-apk-audit animated banner"/>
+<img src="assets/banner-top-v3.gif" width="100%" alt="re-apk-audit animated banner"/>
 
 <a href="https://github.com/alamin-sarkar-diganto/re-apk-audit-skill">
   <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=20&duration=2600&pause=900&color=FF5A3C&center=true&vCenter=true&width=720&lines=Inspect+the+reference+APK;Rebuild+it+99%25+feature-for-feature;Clean+%C2%B7+Minimal+%C2%B7+Professional+UI;Prove+it+with+emulator+screenshots" alt="Typing SVG"/>
@@ -319,6 +319,6 @@ Built with care · Clean UI · Honest limits · Screenshot proof
 
 <div align="center">
 
-<img src="assets/banner-bottom.gif" width="100%" alt="99% feature copy animated banner"/>
+<img src="assets/banner-bottom-v3.gif" width="100%" alt="99% feature copy animated banner"/>
 
 </div>
