@@ -92,6 +92,26 @@ Reference APK
                                                     └─────────────────────┘
 ```
 
+## Proof, Not Promises
+
+<div align="center">
+
+<img src="assets/posterlab-demo.png" width="320" alt="PosterLab running on GitHub Actions emulator"/>
+
+**PosterLab** — a full text-on-photo editor rebuilt from a reference APK with
+this skill, running on a GitHub-hosted Android emulator.
+Clean dark UI · coral accent · own icons · zero ads · 1.5 MB APK.
+
+</div>
+
+| Metric | Result |
+|---|---|
+| Reference APK inspected | 30 MB, native Java, 100+ fonts, 400+ stickers |
+| Rebuild size | **1.5 MB** APK + AAB |
+| Emulator test run | ~3.5 min, install → launch → screenshot proof |
+| Feature target | **99%** — panels, tools, workflow |
+| Ads / billing | None — everything unlocked |
+
 ## Features
 
 - **Reverse engineering inspection** — manifest, permissions, tech stack,
@@ -134,6 +154,54 @@ Reference APK
 3. **Design first.** The agent generates a UI design, shows it, builds to
    it, and proves the result with a real emulator screenshot. A generated
    mockup is direction only — the screenshot is the proof.
+
+## Why Developers Star This
+
+- **It closes the loop.** Most agent workflows stop at "code written".
+  This one ends with a screenshot of the app actually running.
+- **It respects the reference.** Clean-room rebuild, original assets,
+  honest limits stated before the first line of code.
+- **It runs anywhere.** No local emulator, no KVM, no Docker, no paid
+  device lab — GitHub Actions is the device lab.
+- **It scales down to a phone.** Designed for developers who build on
+  AndroidIDE with no PC, and still want professional verification.
+
+## Roadmap
+
+- [x] RE inspection + match-feasibility report
+- [x] APK/AAB build without Gradle
+- [x] GitHub emulator screenshot audit
+- [x] Clean minimal professional UI rules
+- [ ] Multi-device emulator matrix (API 26 / 30 / 34)
+- [ ] Automated panel-by-panel diff scoring
+- [ ] One-command skill installer
+
+## FAQ
+
+<details>
+<summary><b>Does it copy the reference app?</b></summary>
+
+No. Features and UX patterns are recreated with original code, icons,
+fonts, and assets. Name and logo are always original.
+
+</details>
+
+<details>
+<summary><b>Public or private test repo?</b></summary>
+
+Public repos get unlimited free GitHub Actions minutes. Private repos get
+2,000 free minutes/month on the free plan — roughly 500 emulator runs.
+The skill asks before creating either.
+
+</details>
+
+<details>
+<summary><b>Which language does the agent reply in?</b></summary>
+
+The user's language. Instructions are written in English; conversation
+follows the user.
+
+</details>
 
 ## Repository Layout
 
