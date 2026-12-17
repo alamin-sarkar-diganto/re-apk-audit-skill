@@ -1,8 +1,131 @@
-# re-apk-audit skill
+<div align="center">
 
-Merged agent skill: reverse engineering + APK/AAB build + GitHub Actions emulator testing + screenshot audit.
+# re-apk-audit
 
-- `SKILL.md` — full instructions
-- `references/commands.md` — command snippets
+### Reverse Engineering · APK Build · GitHub Emulator · Screenshot Audit
 
-Rules baked in: clean minimal professional UI, no emoji in app UI (own generated icons only), 99% feature copy target with own code/assets/name, no ads, GitHub login + public/private repo choice explained before setup (public = unlimited Actions minutes, private = 2000 free minutes/month on free plan).
+**One merged agent skill that takes a reference APK, inspects it, rebuilds it
+feature-for-feature with original code and assets, and proves every step with
+real emulator screenshots.**
+
+[![Skill](https://img.shields.io/badge/agent-skill-FF5A3C?style=flat-square)](#)
+[![Platform](https://img.shields.io/badge/platform-Android-3DDC84?style=flat-square&logo=android&logoColor=white)](#)
+[![CI](https://img.shields.io/badge/test-GitHub%20Actions%20Emulator-2088FF?style=flat-square&logo=githubactions&logoColor=white)](#)
+[![UI](https://img.shields.io/badge/UI-clean%20%C2%B7%20minimal%20%C2%B7%20professional-121216?style=flat-square)](#)
+
+</div>
+
+---
+
+## Overview
+
+`re-apk-audit` is a single, self-contained workflow for AI agents that need to
+understand an existing Android app and ship a clean-room rebuild of it —
+without a local emulator, without a physical device, and without paid
+services.
+
+The pipeline was proven end-to-end on a real project: a 30 MB reference
+editor APK was inspected, rebuilt as an original app, and verified on a
+GitHub-hosted Android emulator with screenshot evidence at every step.
+
+## Pipeline
+
+```text
+Reference APK
+    │
+    ▼
+┌─────────────────────┐   ┌─────────────────────┐   ┌─────────────────────┐
+│ 1 · RE Inspection   │──▶│ 2 · Match Report    │──▶│ 3 · Clean-room      │
+│ aapt · apktool      │   │ 99% feature target  │   │ rebuild (own code,  │
+│ jadx · REA          │   │ limits stated first │   │ own icons/assets)   │
+└─────────────────────┘   └─────────────────────┘   └──────────┬──────────┘
+                                                               │
+    ┌─────────────────────┐   ┌─────────────────────┐          ▼
+    │ 6 · Final Test      │◀──│ 5 · Screenshot      │◀──┌─────────────────────┐
+    │ work profile /      │   │ Audit (side-by-side │   │ 4 · APK + AAB Build │
+    │ real device         │   │ diff → polish →     │   │ kotlinc → d8 →      │
+    │                     │   │ re-run → proof)     │   │ aapt2 → sign        │
+    └─────────────────────┘   └─────────────────────┘   └──────────┬──────────┘
+                                                               │
+                                                    ┌──────────▼──────────┐
+                                                    │ GitHub Actions      │
+                                                    │ Emulator (KVM)      │
+                                                    │ install · launch ·  │
+                                                    │ tap · screenshot    │
+                                                    └─────────────────────┘
+```
+
+## Features
+
+- **Reverse engineering inspection** — manifest, permissions, tech stack,
+  screen/feature inventory, and a match-feasibility report *before* any
+  code is written.
+- **99% feature-copy target** — every feature, panel, tool order, and UX
+  flow of the reference, verified panel by panel. The remaining 1% is
+  original code, original generated icons/assets, original name, no ads.
+- **Clean, minimal, professional UI** — generous spacing, no clutter,
+  user-friendly navigation. **No emoji in the app UI**; icons only, and
+  always self-generated/drawn icons.
+- **APK + AAB builds without Gradle** — direct `kotlinc → d8 → aapt2 →
+  zipalign → apksigner` pipeline, plus `bundletool` for AAB.
+- **GitHub Actions emulator testing** — KVM-accelerated Android emulator in
+  CI; scripted taps walk through every feature panel with a screenshot per
+  panel.
+- **Screenshot audit loop** — reference app and rebuild run side by side;
+  concrete difference list, polish, re-run, proof.
+- **Robolectric layer** — fast JVM UI/logic tests with native-graphics
+  screenshots for daily iteration.
+- **Replies in the user's language** — instructions are written in English,
+  conversation follows the user.
+
+## First-Time Setup
+
+1. **Connect GitHub.** The agent asks the user to log in / connect their
+   GitHub account through a secure flow (never a token pasted in chat) so
+   it can create and use a test-lab repo.
+2. **Choose public or private repo** — the agent explains the trade-off
+   and asks before creating anything:
+
+   | | Public repo | Private repo |
+   |---|---|---|
+   | GitHub Actions minutes | **Unlimited / free** | 2,000 free min/month |
+   | Emulator tests | No limit | ~500 runs/month (~4 min each) |
+   | Visibility | Code & APKs visible to everyone | Hidden |
+
+   > Reference APKs from other developers belong in a **private** repo.
+
+3. **Design first.** The agent generates a UI design, shows it, builds to
+   it, and proves the result with a real emulator screenshot. A generated
+   mockup is direction only — the screenshot is the proof.
+
+## Repository Layout
+
+```text
+re-apk-audit-skill/
+├── SKILL.md                 # Full agent instructions (the skill)
+├── references/
+│   └── commands.md          # Command snippets for every phase
+└── README.md                # This file
+```
+
+## Principles
+
+- **Clean-room only.** Reference apps are inspected for feature
+  understanding. Code, fonts, stickers, images, name, and logo are never
+  copied.
+- **Limits up front.** Anything that cannot reach the 99% target — server
+  features, branded assets, AI-art effects — is stated before building,
+  not discovered after.
+- **Proof over claims.** Nothing is "done" until a real screenshot or test
+  result shows it.
+- **No paid services.** Free tiers only, end to end.
+
+## License
+
+MIT — use it, fork it, improve it.
+
+<div align="center">
+
+Built with care · Clean UI · Honest limits · Screenshot proof
+
+</div>
