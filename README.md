@@ -22,12 +22,22 @@ real emulator screenshots.**
 [![Platform](https://img.shields.io/badge/platform-Android-3DDC84?style=flat-square&logo=android&logoColor=white)](#)
 [![CI](https://img.shields.io/badge/test-GitHub%20Actions%20Emulator-2088FF?style=flat-square&logo=githubactions&logoColor=white)](#)
 [![UI](https://img.shields.io/badge/UI-clean%20%C2%B7%20minimal%20%C2%B7%20professional-121216?style=flat-square)](#)
+[![Match](https://img.shields.io/badge/feature%20copy-99%25-FF5A3C?style=flat-square)](#)
+[![Ads](https://img.shields.io/badge/ads-none-22c55e?style=flat-square)](#)
+[![License](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](#)
 
 </div>
 
 ---
 
 ## Overview
+
+<div align="center">
+
+<img src="https://github-readme-stats.vercel.app/api/pin/?username=alamin-sarkar-diganto&repo=re-apk-audit-skill&theme=tokyonight&hide_border=true&bg_color=121216&title_color=FF5A3C&icon_color=FF5A3C&text_color=c9d1d9" alt="Repo card"/>
+
+</div>
+
 
 `re-apk-audit` is a single, self-contained workflow for AI agents that need to
 understand an existing Android app and ship a clean-room rebuild of it —
@@ -39,6 +49,23 @@ editor APK was inspected, rebuilt as an original app, and verified on a
 GitHub-hosted Android emulator with screenshot evidence at every step.
 
 ## Pipeline
+
+```mermaid
+flowchart LR
+    A[Reference APK] --> B[RE Inspection]
+    B --> C[99% Match Report]
+    C --> D[Clean-room Rebuild]
+    D --> E[APK + AAB Build]
+    E --> F[GitHub Emulator]
+    F --> G[Screenshot Audit]
+    G -->|difference found| D
+    G -->|proof matches| H[Final Device Test]
+    style A fill:#121216,stroke:#FF5A3C,color:#fff
+    style D fill:#FF5A3C,stroke:#FF5A3C,color:#fff
+    style F fill:#121216,stroke:#7C3AED,color:#fff
+    style H fill:#22c55e,stroke:#22c55e,color:#fff
+```
+
 
 ```text
 Reference APK
@@ -129,6 +156,14 @@ re-apk-audit-skill/
 - **Proof over claims.** Nothing is "done" until a real screenshot or test
   result shows it.
 - **No paid services.** Free tiers only, end to end.
+
+## Contribution Snake
+
+<div align="center">
+
+<img src="https://raw.githubusercontent.com/alamin-sarkar-diganto/re-apk-audit-skill/output/snake.svg" alt="Contribution snake animation" width="100%"/>
+
+</div>
 
 ## License
 
