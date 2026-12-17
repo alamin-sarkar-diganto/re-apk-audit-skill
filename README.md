@@ -30,7 +30,7 @@ real emulator screenshots.**
 
 ---
 
-<img src="https://capsule-render.vercel.app/api?type=rect&color=gradient&customColorList=6,11,20&height=6&section=header" width="100%"/>
+<img src="assets/wave.svg" width="100%"/>
 
 ## Overview
 
@@ -50,7 +50,7 @@ The pipeline was proven end-to-end on a real project: a 30 MB reference
 editor APK was inspected, rebuilt as an original app, and verified on a
 GitHub-hosted Android emulator with screenshot evidence at every step.
 
-<img src="https://capsule-render.vercel.app/api?type=rect&color=gradient&customColorList=6,11,20&height=6&section=header" width="100%"/>
+<img src="assets/wave.svg" width="100%"/>
 
 ## Pipeline
 
@@ -96,7 +96,7 @@ Reference APK
                                                     └─────────────────────┘
 ```
 
-<img src="https://capsule-render.vercel.app/api?type=rect&color=gradient&customColorList=6,11,20&height=6&section=header" width="100%"/>
+<img src="assets/wave.svg" width="100%"/>
 
 <img src="assets/banner-minimal.webp" width="100%" alt="99% feature copy banner"/>
 
@@ -146,7 +146,7 @@ minimal professional layout, verified by screenshot audit.
 | Feature target | **99%** — panels, tools, workflow |
 | Ads / billing | None — everything unlocked |
 
-<img src="https://capsule-render.vercel.app/api?type=rect&color=gradient&customColorList=6,11,20&height=6&section=header" width="100%"/>
+<img src="assets/wave.svg" width="100%"/>
 
 ## Features
 
@@ -171,7 +171,7 @@ minimal professional layout, verified by screenshot audit.
 - **Replies in the user's language** — instructions are written in English,
   conversation follows the user.
 
-<img src="https://capsule-render.vercel.app/api?type=rect&color=gradient&customColorList=6,11,20&height=6&section=header" width="100%"/>
+<img src="assets/wave.svg" width="100%"/>
 
 ## First-Time Setup
 
@@ -193,7 +193,7 @@ minimal professional layout, verified by screenshot audit.
    it, and proves the result with a real emulator screenshot. A generated
    mockup is direction only — the screenshot is the proof.
 
-<img src="https://capsule-render.vercel.app/api?type=rect&color=gradient&customColorList=6,11,20&height=6&section=header" width="100%"/>
+<img src="assets/wave.svg" width="100%"/>
 
 ## Why Developers Star This
 
@@ -206,7 +206,7 @@ minimal professional layout, verified by screenshot audit.
 - **It scales down to a phone.** Designed for developers who build on
   AndroidIDE with no PC, and still want professional verification.
 
-<img src="https://capsule-render.vercel.app/api?type=rect&color=gradient&customColorList=6,11,20&height=6&section=header" width="100%"/>
+<img src="assets/wave.svg" width="100%"/>
 
 ## Roadmap
 
@@ -218,7 +218,7 @@ minimal professional layout, verified by screenshot audit.
 - [ ] Automated panel-by-panel diff scoring
 - [ ] One-command skill installer
 
-<img src="https://capsule-render.vercel.app/api?type=rect&color=gradient&customColorList=6,11,20&height=6&section=header" width="100%"/>
+<img src="assets/wave.svg" width="100%"/>
 
 ## FAQ
 
@@ -247,7 +247,7 @@ follows the user.
 
 </details>
 
-<img src="https://capsule-render.vercel.app/api?type=rect&color=gradient&customColorList=6,11,20&height=6&section=header" width="100%"/>
+<img src="assets/wave.svg" width="100%"/>
 
 ## Repository Layout
 
@@ -259,7 +259,7 @@ re-apk-audit-skill/
 └── README.md                # This file
 ```
 
-<img src="https://capsule-render.vercel.app/api?type=rect&color=gradient&customColorList=6,11,20&height=6&section=header" width="100%"/>
+<img src="assets/wave.svg" width="100%"/>
 
 ## Principles
 
@@ -273,7 +273,7 @@ re-apk-audit-skill/
   result shows it.
 - **No paid services.** Free tiers only, end to end.
 
-<img src="https://capsule-render.vercel.app/api?type=rect&color=gradient&customColorList=6,11,20&height=6&section=header" width="100%"/>
+<img src="assets/wave.svg" width="100%"/>
 
 ## Contribution Snake
 
@@ -283,10 +283,10 @@ re-apk-audit-skill/
 
 </div>
 
-<img src="https://capsule-render.vercel.app/api?type=rect&color=gradient&customColorList=6,11,20&height=6&section=header" width="100%"/>
+<img src="assets/wave.svg" width="100%"/>
 
 
-<img src="https://capsule-render.vercel.app/api?type=rect&color=gradient&customColorList=6,11,20&height=6&section=header" width="100%"/>
+<img src="assets/wave.svg" width="100%"/>
 
 <div align="center">
 
@@ -298,7 +298,7 @@ re-apk-audit-skill/
 
 </div>
 
-<img src="https://capsule-render.vercel.app/api?type=rect&color=gradient&customColorList=6,11,20&height=6&section=header" width="100%"/>
+<img src="assets/wave.svg" width="100%"/>
 
 ## License
 
