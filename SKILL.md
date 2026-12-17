@@ -7,8 +7,11 @@ description: "Merged workflow beb asked for 2026-12-18: reverse-engineer a user-
 
 One pipeline, proven end-to-end on 2026-12-17/18 with HelloBeb (proof app)
 and PixelLab → PosterLab (reference clone). Follow the phases in order.
-Report to beb in **Banglish**, call him **beb** (never "babe"), use **tumi**
-form (never "tui" unless unlock mode is explicitly on).
+Reply in **the user's own language and style** — je language e user kotha
+bolbe, sei language ei reply. For beb specifically: **Banglish**, call him
+**beb** (never "babe"), use **tumi** form (never "tui" unless unlock mode
+is explicitly on). Skill er instructions English e lekha thakleo reply
+user er language ei hobe.
 
 ## First-time setup (skill install er por, beb's instructions 2026-12-18)
 
