@@ -324,3 +324,13 @@ Conditions he was promised — keep them exactly:
 - Proven cases: HelloBeb (build+Robolectric+GitHub proof, 2026-12-17),
   PixelLab 2.2.3 → PosterLab v1.0/v1.1 (RE report → full editor →
   design-mockup polish → GitHub screenshot audit, 2026-12-18).
+
+## UX Audit Checklist (before delivery)
+
+Screenshot audit must check real UX, not only "app alive":
+- Spacing: no excessive gap between tool rows, panel, and bottom tabs.
+- Selection handles: clean — 4 corner + rotate only, no edge-midpoint dots.
+- Panel behavior: tool panel draggable up/down (bottom sheet, snap points), canvas resizes.
+- Thumb reach: main tools at bottom, large labeled icons, easy to see.
+- Steppers: every slider has +/− buttons with step preset (1/5/10).
+- Side-by-side compare with reference screenshots; list differences honestly before APK delivery.
