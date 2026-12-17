@@ -1,5 +1,15 @@
 <div align="center">
 
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:121216,50:FF5A3C,100:7C3AED&height=180&section=header&text=re-apk-audit&fontSize=64&fontColor=ffffff&animation=fadeIn&fontAlignY=38&desc=Reverse%20Engineering%20%C2%B7%20APK%20Build%20%C2%B7%20GitHub%20Emulator%20%C2%B7%20Screenshot%20Audit&descAlignY=58&descSize=16" width="100%"/>
+
+<a href="https://github.com/alamin-sarkar-diganto/re-apk-audit-skill">
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=20&duration=2600&pause=900&color=FF5A3C&center=true&vCenter=true&width=720&lines=Inspect+the+reference+APK;Rebuild+it+99%25+feature-for-feature;Clean+%C2%B7+Minimal+%C2%B7+Professional+UI;Prove+it+with+emulator+screenshots" alt="Typing SVG"/>
+</a>
+
+</div>
+
+<div align="center">
+
 # re-apk-audit
 
 ### Reverse Engineering · APK Build · GitHub Emulator · Screenshot Audit
@@ -127,5 +137,11 @@ MIT — use it, fork it, improve it.
 <div align="center">
 
 Built with care · Clean UI · Honest limits · Screenshot proof
+
+</div>
+
+<div align="center">
+
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:7C3AED,50:FF5A3C,100:121216&height=120&section=footer&animation=fadeIn" width="100%"/>
 
 </div>
