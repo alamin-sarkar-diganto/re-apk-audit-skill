@@ -30,6 +30,8 @@ real emulator screenshots.**
 
 ---
 
+<img src="https://capsule-render.vercel.app/api?type=rect&color=gradient&customColorList=6,11,20&height=6&section=header" width="100%"/>
+
 ## Overview
 
 <div align="center">
@@ -47,6 +49,8 @@ services.
 The pipeline was proven end-to-end on a real project: a 30 MB reference
 editor APK was inspected, rebuilt as an original app, and verified on a
 GitHub-hosted Android emulator with screenshot evidence at every step.
+
+<img src="https://capsule-render.vercel.app/api?type=rect&color=gradient&customColorList=6,11,20&height=6&section=header" width="100%"/>
 
 ## Pipeline
 
@@ -91,6 +95,8 @@ Reference APK
                                                     │ tap · screenshot    │
                                                     └─────────────────────┘
 ```
+
+<img src="https://capsule-render.vercel.app/api?type=rect&color=gradient&customColorList=6,11,20&height=6&section=header" width="100%"/>
 
 ## Proof, Not Promises
 
@@ -138,6 +144,8 @@ minimal professional layout, verified by screenshot audit.
 | Feature target | **99%** — panels, tools, workflow |
 | Ads / billing | None — everything unlocked |
 
+<img src="https://capsule-render.vercel.app/api?type=rect&color=gradient&customColorList=6,11,20&height=6&section=header" width="100%"/>
+
 ## Features
 
 - **Reverse engineering inspection** — manifest, permissions, tech stack,
@@ -161,6 +169,8 @@ minimal professional layout, verified by screenshot audit.
 - **Replies in the user's language** — instructions are written in English,
   conversation follows the user.
 
+<img src="https://capsule-render.vercel.app/api?type=rect&color=gradient&customColorList=6,11,20&height=6&section=header" width="100%"/>
+
 ## First-Time Setup
 
 1. **Connect GitHub.** The agent asks the user to log in / connect their
@@ -181,6 +191,8 @@ minimal professional layout, verified by screenshot audit.
    it, and proves the result with a real emulator screenshot. A generated
    mockup is direction only — the screenshot is the proof.
 
+<img src="https://capsule-render.vercel.app/api?type=rect&color=gradient&customColorList=6,11,20&height=6&section=header" width="100%"/>
+
 ## Why Developers Star This
 
 - **It closes the loop.** Most agent workflows stop at "code written".
@@ -192,6 +204,8 @@ minimal professional layout, verified by screenshot audit.
 - **It scales down to a phone.** Designed for developers who build on
   AndroidIDE with no PC, and still want professional verification.
 
+<img src="https://capsule-render.vercel.app/api?type=rect&color=gradient&customColorList=6,11,20&height=6&section=header" width="100%"/>
+
 ## Roadmap
 
 - [x] RE inspection + match-feasibility report
@@ -201,6 +215,8 @@ minimal professional layout, verified by screenshot audit.
 - [ ] Multi-device emulator matrix (API 26 / 30 / 34)
 - [ ] Automated panel-by-panel diff scoring
 - [ ] One-command skill installer
+
+<img src="https://capsule-render.vercel.app/api?type=rect&color=gradient&customColorList=6,11,20&height=6&section=header" width="100%"/>
 
 ## FAQ
 
@@ -229,6 +245,8 @@ follows the user.
 
 </details>
 
+<img src="https://capsule-render.vercel.app/api?type=rect&color=gradient&customColorList=6,11,20&height=6&section=header" width="100%"/>
+
 ## Repository Layout
 
 ```text
@@ -238,6 +256,8 @@ re-apk-audit-skill/
 │   └── commands.md          # Command snippets for every phase
 └── README.md                # This file
 ```
+
+<img src="https://capsule-render.vercel.app/api?type=rect&color=gradient&customColorList=6,11,20&height=6&section=header" width="100%"/>
 
 ## Principles
 
@@ -251,6 +271,8 @@ re-apk-audit-skill/
   result shows it.
 - **No paid services.** Free tiers only, end to end.
 
+<img src="https://capsule-render.vercel.app/api?type=rect&color=gradient&customColorList=6,11,20&height=6&section=header" width="100%"/>
+
 ## Contribution Snake
 
 <div align="center">
@@ -258,6 +280,23 @@ re-apk-audit-skill/
 <img src="https://raw.githubusercontent.com/alamin-sarkar-diganto/re-apk-audit-skill/output/snake.svg" alt="Contribution snake animation" width="100%"/>
 
 </div>
+
+<img src="https://capsule-render.vercel.app/api?type=rect&color=gradient&customColorList=6,11,20&height=6&section=header" width="100%"/>
+
+
+<img src="https://capsule-render.vercel.app/api?type=rect&color=gradient&customColorList=6,11,20&height=6&section=header" width="100%"/>
+
+<div align="center">
+
+<img src="https://github-readme-streak-stats.herokuapp.com/?user=alamin-sarkar-diganto&theme=tokyonight&hide_border=true&background=121216&ring=FF5A3C&fire=FF5A3C&currStreakLabel=FF5A3C" alt="GitHub streak"/>
+
+<img src="https://github-readme-activity-graph.vercel.app/graph?username=alamin-sarkar-diganto&theme=tokyo-night&hide_border=true&bg_color=121216&color=FF5A3C&line=7C3AED&point=ffffff&area=true" width="100%" alt="Activity graph"/>
+
+<img src="https://github-profile-trophy.vercel.app/?username=alamin-sarkar-diganto&theme=tokyonight&no-frame=true&no-bg=true&column=7" alt="Trophies"/>
+
+</div>
+
+<img src="https://capsule-render.vercel.app/api?type=rect&color=gradient&customColorList=6,11,20&height=6&section=header" width="100%"/>
 
 ## License
 
