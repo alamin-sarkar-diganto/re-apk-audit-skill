@@ -94,15 +94,32 @@ Reference APK
 
 ## Proof, Not Promises
 
-<div align="center">
+<table>
+<tr>
+<td align="center" width="50%">
 
-<img src="assets/posterlab-demo.png" width="320" alt="PosterLab running on GitHub Actions emulator"/>
+**Reference app — reverse engineered**
 
-**PosterLab** — a full text-on-photo editor rebuilt from a reference APK with
-this skill, running on a GitHub-hosted Android emulator.
-Clean dark UI · coral accent · own icons · zero ads · 1.5 MB APK.
+<img src="assets/reference-pixellab.png" width="300" alt="Reference app running on GitHub emulator"/>
 
-</div>
+PixelLab 2.2.3, inspected with REA / apktool / jadx and run on the
+GitHub emulator panel by panel. This is the app that was
+**reverse engineered** — for feature and workflow understanding only.
+
+</td>
+<td align="center" width="50%">
+
+**Rebuild — made with this skill**
+
+<img src="assets/posterlab-v12.png" width="300" alt="PosterLab v1.2 running on GitHub emulator"/>
+
+PosterLab v1.2, built with the **re-apk-audit skill**: original code,
+original drawn icons, no emoji in UI, no ads. Same workflow, clean
+minimal professional layout, verified by screenshot audit.
+
+</td>
+</tr>
+</table>
 
 | Metric | Result |
 |---|---|
