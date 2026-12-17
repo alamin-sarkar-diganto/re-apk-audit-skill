@@ -300,7 +300,16 @@ re-apk-audit-skill/
 
 ## License
 
-MIT — use it, fork it, improve it.
+MIT — use it, fork it, improve it. See [LICENSE](LICENSE).
+
+<div align="center">
+
+<img src="https://komarev.com/ghpvc/?username=alamin-sarkar-diganto&label=Profile%20views&color=FF5A3C&style=flat-square" alt="Profile views"/>
+<img src="https://img.shields.io/github/stars/alamin-sarkar-diganto/re-apk-audit-skill?style=flat-square&color=FF5A3C" alt="Stars"/>
+<img src="https://img.shields.io/github/forks/alamin-sarkar-diganto/re-apk-audit-skill?style=flat-square&color=7C3AED" alt="Forks"/>
+<img src="https://img.shields.io/github/last-commit/alamin-sarkar-diganto/re-apk-audit-skill?style=flat-square&color=22c55e" alt="Last commit"/>
+
+</div>
 
 <div align="center">
 
