@@ -94,6 +94,15 @@ Reference APK
 
 ## Proof, Not Promises
 
+<div align="center">
+
+<img src="assets/demo.gif" width="320" alt="Animated demo: reference app panels and rebuild"/>
+
+*Animated walkthrough — reference panels, then the skill-built rebuild.*
+
+</div>
+
+
 <table>
 <tr>
 <td align="center" width="50%">
