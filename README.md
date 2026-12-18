@@ -50,9 +50,9 @@ services.
 > document, not an installer. To run it you need your own Android SDK
 > build-tools, JDK 17, kotlinc, jadx, apktool, bundletool, a GitHub repo
 > with an emulator-test Actions workflow (your device lab), and optionally
-> Robolectric for the fast local layer. Paths in `SKILL.md` are the
-> author's machine defaults — map them to your own layout first. See
-> "Portability / prerequisites" in `SKILL.md`.
+> Robolectric for the fast local layer. All paths come from your own
+> `config.env` (copy `templates/config.example.env`); see
+> `references/setup.md` for installation and verification.
 
 The pipeline was proven end-to-end on a real project: a 30 MB reference
 editor APK was inspected, rebuilt as an original app, and verified on a

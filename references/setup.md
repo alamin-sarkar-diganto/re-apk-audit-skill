@@ -12,9 +12,12 @@ Install once, verify, then copy `templates/config.example.env` to
 - Verify: `java -version` → 17.x
 
 ### Android SDK build-tools
-Install via Android Studio's SDK Manager or the command-line tools, then
-install build-tools 35 and platform android-35:
+Install via Android Studio's SDK Manager or the command-line tools.
+With the command-line tools, put them on PATH first and accept licenses:
 ```bash
+export SDK="$HOME/android-sdk"   # your SDK location
+export PATH="$SDK/cmdline-tools/latest/bin:$SDK/platform-tools:$PATH"
+yes | sdkmanager --licenses
 sdkmanager "build-tools;35.0.0" "platforms;android-35" "platform-tools"
 ```
 Verify: `$BT/aapt version`, `adb version` (BT = `$SDK/build-tools/35.0.0`).
@@ -28,6 +31,11 @@ Skip this if you build with Gradle/Android Studio instead.
 - jadx: release zip from the jadx GitHub repo; verify `jadx --version`.
 - apktool: jar + wrapper script from the apktool site; verify
   `apktool --version`.
+
+### zip + unzip (manual build script)
+The manual `templates/build-apk.sh` shells out to `zip`/`unzip`.
+Ubuntu/Debian: `sudo apt install zip unzip`; macOS ships both.
+Verify: `zip -v | head -1; unzip -v | head -1`.
 
 ### bundletool (AAB)
 Download `bundletool-all.jar` from the bundletool GitHub releases.

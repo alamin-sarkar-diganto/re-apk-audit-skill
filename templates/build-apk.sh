@@ -5,9 +5,13 @@
 #   APP_DIR=/path/to/app APP_NAME=MyApp PKG_PATH=com/example/myapp \
 #   VERSION_CODE=1 VERSION_NAME=1.0 bash templates/build-apk.sh
 # Expected layout:
-#   $APP_DIR/app/src/main/java/<pkg path>/*.kt
+#   $APP_DIR/app/src/main/java/<pkg path>/**/*.kt  (subpackages included)
 #   $APP_DIR/app/src/main/AndroidManifest.xml   (with package="..." attribute)
-#   $APP_DIR/app/src/main/assets/               (optional)
+#   $APP_DIR/app/src/main/res/                  (optional; compiled+linked)
+#   $APP_DIR/app/src/main/assets/               (optional; APK + AAB)
+# Limits: no native .so packaging, no library AARs / resource merging
+# from dependencies, no data-binding/codegen. Apps needing those should
+# use the Gradle route instead of this template.
 set -euo pipefail
 
 : "${JAVA_HOME:?set JAVA_HOME (JDK 17) in config.env}"
@@ -33,8 +37,18 @@ B="$APP_DIR/build"
 mkdir -p "$B/classes" "$B/dex"
 
 echo "== compile =="
-"$KOTLINC_HOME/bin/kotlinc" "$APP_DIR"/app/src/main/java/"$PKG_PATH"/*.kt \
-  -cp "$AJ" -d "$B/classes.jar"
+# All Kotlin sources under the package dir, subpackages included.
+mapfile -t KT_SOURCES < <(find "$APP_DIR/app/src/main/java/$PKG_PATH" -name '*.kt' | sort)
+[ "${#KT_SOURCES[@]}" -gt 0 ] || { echo "no .kt sources found" >&2; exit 1; }
+"$KOTLINC_HOME/bin/kotlinc" "${KT_SOURCES[@]}" -cp "$AJ" -d "$B/classes.jar"
+
+# Compile res/ (if present) so @string/@layout refs link on any machine.
+RES_FLAT=()
+if [ -d "$APP_DIR/app/src/main/res" ]; then
+  mkdir -p "$B/res-flat"
+  "$BT/aapt2" compile --dir "$APP_DIR/app/src/main/res" -o "$B/res-flat"
+  for f in "$B"/res-flat/*.flat; do RES_FLAT+=(-R "$f"); done
+fi
 
 echo "== dex =="
 "$BT/d8" --lib "$AJ" --min-api "$MIN_SDK" --output "$B/dex" \
@@ -46,8 +60,9 @@ AAPT2_ARGS=(-o "$B/base-unsigned.apk" -I "$AJ"
   --min-sdk-version "$MIN_SDK" --target-sdk-version "$TARGET_SDK"
   --version-code "$VERSION_CODE" --version-name "$VERSION_NAME")
 [ -d "$APP_DIR/app/src/main/assets" ] && AAPT2_ARGS+=(-A "$APP_DIR/app/src/main/assets")
-"$BT/aapt2" link "${AAPT2_ARGS[@]}"
-(cd "$B/dex" && zip -q "$B/base-unsigned.apk" classes.dex)
+"$BT/aapt2" link "${AAPT2_ARGS[@]}" "${RES_FLAT[@]}"
+# All dex files (multidex: classes.dex, classes2.dex, ...).
+(cd "$B/dex" && zip -q "$B/base-unsigned.apk" classes*.dex)
 
 echo "== align + sign =="
 "$BT/zipalign" -f 4 "$B/base-unsigned.apk" "$B/aligned.apk"
@@ -63,11 +78,18 @@ if [ -n "${BUNDLETOOL:-}" ]; then
   "$BT/aapt2" link --proto-format -o "$B/proto.apk" -I "$AJ" \
     --manifest "$APP_DIR/app/src/main/AndroidManifest.xml" \
     --min-sdk-version "$MIN_SDK" --target-sdk-version "$TARGET_SDK" \
-    --version-code "$VERSION_CODE" --version-name "$VERSION_NAME"
-  (cd "$B" && unzip -oq proto.apk AndroidManifest.xml resources.pb)
+    --version-code "$VERSION_CODE" --version-name "$VERSION_NAME" \
+    "${RES_FLAT[@]}"
+  (cd "$B" && unzip -oq proto.apk AndroidManifest.xml resources.pb 'res/*' || true)
   mv "$B/AndroidManifest.xml" "$B/base/manifest/AndroidManifest.xml"
   mv "$B/resources.pb" "$B/base/resources.pb"
-  cp "$B/dex/classes.dex" "$B/base/dex/classes.dex"
+  [ -d "$B/res" ] && mv "$B/res" "$B/base/res"
+  cp "$B"/dex/classes*.dex "$B/base/dex/"
+  # Assets must go in the base module too, or the AAB install loses them.
+  if [ -d "$APP_DIR/app/src/main/assets" ]; then
+    mkdir -p "$B/base/assets"
+    cp -r "$APP_DIR/app/src/main/assets/." "$B/base/assets/"
+  fi
   (cd "$B" && zip -qr base.zip base)
   java -jar "$BUNDLETOOL" build-bundle --modules="$B/base.zip" \
     --output="$B/$APP_NAME.aab"

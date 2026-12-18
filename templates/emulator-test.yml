@@ -21,6 +21,12 @@ on:
 jobs:
   emulator:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      # Fallbacks: inputs.* only exist on workflow_dispatch; on push they
+      # are empty, so default to your app here (edit these two lines).
+      PKG: ${{ inputs.package || 'com.example.app' }}
+      ACT: ${{ inputs.activity || '.MainActivity' }}
     steps:
       - uses: actions/checkout@v4
       - name: Enable KVM
@@ -36,23 +42,24 @@ jobs:
           target: google_apis
           arch: x86_64
           profile: pixel_6
-          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           disable-animations: true
           script: |
             adb install -r apk/app.apk
-            adb shell am start -n ${{ inputs.package }}/${{ inputs.activity }}
+            adb shell am start -n "$PKG/$ACT"
             sleep 8
             adb shell screencap -p /sdcard/screenshot.png
             adb pull /sdcard/screenshot.png screenshot.png
-            adb shell uiautomator dump /sdcard/ui.xml
-            adb pull /sdcard/ui.xml ui.xml
-            adb logcat -d | tail -200 > logcat.txt
-            adb shell pidof ${{ inputs.package }} > alive.txt || echo "process not running" > alive.txt
+            adb shell uiautomator dump /sdcard/ui.xml || true
+            adb pull /sdcard/ui.xml ui.xml || true
+            adb logcat -d | tail -200 > logcat.txt || true
+            adb shell pidof "$PKG" > alive.txt || echo "process not running" > alive.txt
       - name: Upload evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: emulator-evidence
+          if-no-files-found: warn
           path: |
             screenshot.png
             ui.xml

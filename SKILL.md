@@ -79,8 +79,13 @@ tests). Ask the user before creating either.
 ```bash
 source ./config.env            # your paths: SDK, BT, JDK, work dirs
 mkdir -p "$RE_DIR/<appname>"
+sha256sum <app>.apk                      # record exactly what you inspected
+"$BT/apksigner" verify --print-certs <app>.apk   # signer identity
 "$BT/aapt" dump badging <app>.apk        # package, version, SDK, launchable activity
 "$BT/aapt" dump permissions <app>.apk
+"$BT/aapt" dump xmltree <app>.apk AndroidManifest.xml | grep -A2 exported
+# Split packages (.apks/.apkm/.xapk): note base + each split separately;
+# inspect the base APK and record which splits carry native libs/config.
 apktool d <app>.apk -o "$RE_DIR/<appname>/apktool"
 jadx -d "$RE_DIR/<appname>/jadx" <app>.apk   # target main packages, skip library code
 # optional deep evidence: rea inspect-artifact <app>.apk --json
@@ -142,7 +147,8 @@ Stack guidance that keeps the build portable:
   Pure framework Views + custom Canvas, programmatic UI, single/few
   Kotlin files keeps dependencies near zero. The manifest needs a
   `package="..."` attribute for aapt2 manual linking.
-- Own app name/package (e.g. `PosterLab` / `com.example.posterlab`).
+- Own app name/package (e.g. `MyEditor` / `com.example.myeditor`) —
+  never the reference app's name, package, or assets.
 - AAB: aapt2 `--proto-format` → module `base/` (manifest, resources.pb,
   dex/classes.dex) → zip → `bundletool build-bundle` →
   `bundletool validate`.
