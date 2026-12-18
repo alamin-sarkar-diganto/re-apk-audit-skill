@@ -46,8 +46,14 @@ understand an existing Android app and ship a clean-room rebuild of it —
 without a local emulator, without a physical device, and without paid
 services.
 
+> **Where it runs:** inside the Muse agent's own Linux environment.
+> The user only supplies the reference APK; RE, build, emulator test,
+> and audit all happen agent-side, and the final APK+AAB are delivered
+> back. The user/developer's OS (Windows, macOS, phone) does not matter
+> and nothing is installed on their machine.
+>
 > **Prerequisites (not bundled in this repo):** the skill is the workflow
-> document, not an installer. To run it you need your own Android SDK
+> document, not an installer. In the agent environment you need Android SDK
 > build-tools, JDK 17, kotlinc, jadx, apktool, bundletool, a GitHub repo
 > with an emulator-test Actions workflow (your device lab), and optionally
 > Robolectric for the fast local layer. All paths come from your own
@@ -265,7 +271,7 @@ re-apk-audit-skill/
 ├── SKILL.md                 # Full agent instructions (the skill)
 ├── references/
 │   ├── commands.md          # Command snippets for every phase
-│   └── setup.md             # Tool install + verification (any machine)
+│   └── setup.md             # Tool install + verification (agent Linux env)
 ├── templates/
 │   ├── config.example.env   # Your paths/config template
 │   ├── build-apk.sh         # Manual no-Gradle APK+AAB build

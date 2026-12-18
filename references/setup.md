@@ -1,14 +1,15 @@
-# Setup — tools for re-apk-audit
+# Setup — tools for re-apk-audit (agent Linux environment)
 
-Install once, verify, then copy `templates/config.example.env` to
-`config.env` and fill in your paths. Everything here is free.
+This skill runs inside the agent's own Linux environment (the Muse VM).
+The user/developer's OS does not matter and nothing is installed on
+their machine. Install once **in the agent environment**, verify, then
+copy `templates/config.example.env` to `config.env` and fill in the
+agent-side paths. Everything here is free.
 
 ## Required
 
 ### JDK 17
-- macOS: `brew install openjdk@17`
-- Ubuntu/Debian: `sudo apt install openjdk-17-jdk`
-- Windows: `winget install EclipseAdoptium.Temurin.17.JDK`
+- Linux (Ubuntu/Debian): `sudo apt install openjdk-17-jdk`
 - Verify: `java -version` → 17.x
 
 ### Android SDK build-tools
@@ -34,7 +35,7 @@ Skip this if you build with Gradle/Android Studio instead.
 
 ### zip + unzip (manual build script)
 The manual `templates/build-apk.sh` shells out to `zip`/`unzip`.
-Ubuntu/Debian: `sudo apt install zip unzip`; macOS ships both.
+Linux (Ubuntu/Debian): `sudo apt install zip unzip`.
 Verify: `zip -v | head -1; unzip -v | head -1`.
 
 ### bundletool (AAB)

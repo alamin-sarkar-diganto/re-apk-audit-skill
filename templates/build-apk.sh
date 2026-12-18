@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Manual APK+AAB build template (no Gradle). Read before running.
+# Runs in the agent's Linux environment (bash 4+); the user/dev OS is irrelevant.
 # Usage:
 #   source ./config.env
 #   APP_DIR=/path/to/app APP_NAME=MyApp PKG_PATH=com/example/myapp \

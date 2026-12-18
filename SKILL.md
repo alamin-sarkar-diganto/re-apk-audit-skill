@@ -1,15 +1,25 @@
 ---
 name: re-apk-audit
-description: "Portable workflow for any agent/developer: reverse-engineer a user-supplied Android APK as reference/inspection, rebuild it feature-same look-different with original code/assets, build APK+AAB with or without Gradle, test on a GitHub Actions emulator (or local device/emulator), and audit with real screenshots side-by-side. Use when a user sends an APK and wants a clone/rebuild, asks to RE/inspect an app, build an Android APK/AAB, run an APK on an emulator, walk through app features/panels with screenshots, or compare a rebuild against a reference app and polish it."
+description: "Portable workflow for any Muse agent running in its Linux environment (the user/dev OS does not matter): reverse-engineer a user-supplied Android APK as reference/inspection, rebuild it feature-same look-different with original code/assets, build APK+AAB with or without Gradle, test on a GitHub Actions emulator (or local device/emulator), and audit with real screenshots side-by-side. Use when a user sends an APK and wants a clone/rebuild, asks to RE/inspect an app, build an Android APK/AAB, run an APK on an emulator, walk through app features/panels with screenshots, or compare a rebuild against a reference app and polish it."
 ---
 
 # RE + APK Build + Emulator Test + Screenshot Audit
 
 One pipeline, proven end-to-end on real projects (a proof app and a
 30 MB reference editor rebuilt as an original app). This version is
-written so **anyone** can run it: no author-specific paths, accounts, or
-personal rules are required. Where the author's setup is mentioned, it is
-an example — substitute your own.
+written so **any Muse agent** can run it: no author-specific paths,
+accounts, or personal rules are required. Where the author's setup is
+mentioned, it is an example — substitute your own.
+
+## Scope — where this runs
+
+This skill runs **inside the agent's own Linux environment** (the Muse
+VM). The user only supplies the reference APK and instructions; the agent
+does RE, rebuild, APK/AAB build, emulator test, and audit on its Linux
+system and delivers the final files. **The user/developer's own OS —
+Windows, macOS, or phone — does not matter** and nothing needs to be
+installed on their machine. All commands and templates assume Linux
+(bash 4+, GNU tools); do not add macOS/Windows compatibility work.
 
 Reply in the user's own language and style. Technical instructions in
 this file are English; conversation follows the user.
@@ -46,7 +56,7 @@ Golden rules:
    asks for them.
 6. **Free tiers only** unless the user approves a paid service.
 
-## Setup (once per machine)
+## Setup (once per agent Linux environment)
 
 Read `references/setup.md` and verify every tool before Phase 1. Minimum:
 
@@ -255,7 +265,7 @@ relay/route has not been tested against their phone yet, say so plainly.
 
 ## References
 
-- `references/setup.md` — tool install + verification per OS.
+- `references/setup.md` — tool install + verification in the agent's Linux environment.
 - `references/commands.md` — command snippets for every phase.
 - `templates/config.example.env` — paths/config template.
 - `templates/build-apk.sh` — manual no-Gradle build template.
