@@ -1,0 +1,60 @@
+# Copy to .github/workflows/emulator-test.yml in YOUR test-lab repo.
+# Push an APK as apk/app.apk (or run manually) to install, launch,
+# screenshot, and upload screenshot + ui.xml + logcat as artifacts.
+# Reference APKs from other developers: private repo only.
+name: emulator-test
+on:
+  workflow_dispatch:
+    inputs:
+      package:
+        description: "App package to launch"
+        required: true
+        default: "com.example.app"
+      activity:
+        description: "Launchable activity"
+        required: true
+        default: ".MainActivity"
+  push:
+    paths:
+      - "apk/**"
+      - ".github/workflows/emulator-test.yml"
+jobs:
+  emulator:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' \
+            | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Run emulator test
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
+          disable-animations: true
+          script: |
+            adb install -r apk/app.apk
+            adb shell am start -n ${{ inputs.package }}/${{ inputs.activity }}
+            sleep 8
+            adb shell screencap -p /sdcard/screenshot.png
+            adb pull /sdcard/screenshot.png screenshot.png
+            adb shell uiautomator dump /sdcard/ui.xml
+            adb pull /sdcard/ui.xml ui.xml
+            adb logcat -d | tail -200 > logcat.txt
+            adb shell pidof ${{ inputs.package }} > alive.txt || echo "process not running" > alive.txt
+      - name: Upload evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: emulator-evidence
+          path: |
+            screenshot.png
+            ui.xml
+            logcat.txt
+            alive.txt

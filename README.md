@@ -224,6 +224,7 @@ minimal professional layout, verified by screenshot audit.
 - [x] Clean minimal professional UI rules
 - [ ] Multi-device emulator matrix (API 26 / 30 / 34)
 - [ ] Automated panel-by-panel diff scoring
+- [x] Portable templates (config, build script, emulator workflow, reports)
 - [ ] One-command skill installer
 
 <img src="assets/wave.svg" width="100%"/>
@@ -263,7 +264,14 @@ follows the user.
 re-apk-audit-skill/
 ├── SKILL.md                 # Full agent instructions (the skill)
 ├── references/
-│   └── commands.md          # Command snippets for every phase
+│   ├── commands.md          # Command snippets for every phase
+│   └── setup.md             # Tool install + verification (any machine)
+├── templates/
+│   ├── config.example.env   # Your paths/config template
+│   ├── build-apk.sh         # Manual no-Gradle APK+AAB build
+│   ├── emulator-test.yml    # GitHub Actions emulator workflow
+│   ├── audit-report.md      # Delivery/audit report template
+│   └── bug-report.md        # Bug report template
 ├── assets/                  # README banners + proof screenshots/demo
 ├── .github/workflows/
 │   └── snake.yml            # Contribution snake animation
