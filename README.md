@@ -14,9 +14,11 @@
 
 ### Reverse Engineering · APK Build · GitHub Emulator · Screenshot Audit
 
-**One merged agent skill that takes a reference APK, inspects it, rebuilds it
-feature-for-feature with original code and assets, and proves every step with
-real emulator screenshots.**
+**One merged agent skill with two entry routes: give it a reference APK and
+it inspects and rebuilds it feature-for-feature with original code and
+assets — or give it just an idea and it designs and builds a brand-new app
+from scratch, no RE needed. Either way it proves every step with real
+emulator screenshots.**
 
 [![Skill](https://img.shields.io/badge/agent-skill-FF5A3C?style=flat-square)](#)
 [![Platform](https://img.shields.io/badge/platform-Android-3DDC84?style=flat-square&logo=android&logoColor=white)](#)
@@ -42,9 +44,9 @@ real emulator screenshots.**
 
 
 `re-apk-audit` is a single workflow for AI agents that need to
-understand an existing Android app and ship a clean-room rebuild of it —
-without a local emulator, without a physical device, and without paid
-services.
+understand an existing Android app and ship a clean-room rebuild of it,
+or build a new Android app from a user's idea alone — without a local
+emulator, without a physical device, and without paid services.
 
 > **Where it runs:** inside the Muse agent's own Linux environment.
 > The user only supplies the reference APK; RE, build, emulator test,

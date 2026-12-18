@@ -1,6 +1,6 @@
 ---
 name: re-apk-audit
-description: "Portable workflow for any Muse agent running in its Linux environment (the user/dev OS does not matter): reverse-engineer a user-supplied Android APK as reference/inspection, rebuild it feature-same look-different with original code/assets, build APK+AAB with or without Gradle, test on a GitHub Actions emulator (or local device/emulator), and audit with real screenshots side-by-side. Use when a user sends an APK and wants a clone/rebuild, asks to RE/inspect an app, build an Android APK/AAB, run an APK on an emulator, walk through app features/panels with screenshots, or compare a rebuild against a reference app and polish it."
+description: "Portable workflow for any Muse agent running in its Linux environment (the user/dev OS does not matter): two entry routes: (1) reference route — reverse-engineer a user-supplied Android APK as reference/inspection and rebuild it feature-same look-different with original code/assets; (2) idea route — build a brand-new Android app from just the user's idea, no reference APK and no RE needed. Both routes build APK+AAB with or without Gradle, test on a GitHub Actions emulator (or local device/emulator), and audit with real screenshots. Use when a user sends an APK and wants a clone/rebuild, asks to RE/inspect an app, describes an app idea and wants it built from scratch, asks to build an Android APK/AAB, run an APK on an emulator, walk through app features/panels with screenshots, or compare a rebuild against a reference app and polish it."
 ---
 
 # RE + APK Build + Emulator Test + Screenshot Audit
@@ -26,21 +26,33 @@ this file are English; conversation follows the user.
 
 ## How this skill works (the whole pipeline)
 
+Two entry routes, one pipeline:
+
 ```text
-Reference APK
+Route A (reference): user supplies an APK
   → Phase 1  RE inspection (report BEFORE building)
   → Phase 2  Reference walkthrough on emulator (see every feature)
-  → Phase 3  Clean-room rebuild + APK/AAB build
+Route B (idea): user describes an app idea, no APK, no RE
+  → Phase 1' Idea spec: features, screens, design direction (approve on paper)
+  → Phase 2' UI design samples shown to the user; build only the picked one
+Both routes then continue:
+  → Phase 3  Build the app (clean-room rebuild OR from-scratch) + APK/AAB
   → Phase 4  Fast local test layer (Robolectric, optional)
   → Phase 5  Emulator test (GitHub Actions or local)
   → Phase 6  Screenshot audit loop (diff → polish → re-proof)
   → Phase 7  Final device test (only with the user's go-ahead)
 ```
 
+Route B rules: never invent scope silently — write the feature/screen spec
+first, state limits up front (golden rule 3), show design samples before
+coding, and audit the result against the approved spec/design exactly as
+Route A audits against the reference screenshots.
+
 Golden rules:
 
-1. **Inspect before building.** The Phase 1 report comes first; build only
-   after the user approves scope (unless they already said "build it").
+1. **Inspect/spec before building.** The Phase 1 report (Route A) or idea
+   spec (Route B) comes first; build only after the user approves scope
+   (unless they already said "build it").
 2. **Clean-room only.** The reference is for feature/UX understanding.
    Never copy its code, fonts, stickers, images, name, or logo. Layout and
    UX patterns may be followed; every asset in the rebuild is original.
