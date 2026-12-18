@@ -41,10 +41,18 @@ real emulator screenshots.**
 </div>
 
 
-`re-apk-audit` is a single, self-contained workflow for AI agents that need to
+`re-apk-audit` is a single workflow for AI agents that need to
 understand an existing Android app and ship a clean-room rebuild of it —
 without a local emulator, without a physical device, and without paid
 services.
+
+> **Prerequisites (not bundled in this repo):** the skill is the workflow
+> document, not an installer. To run it you need your own Android SDK
+> build-tools, JDK 17, kotlinc, jadx, apktool, bundletool, a GitHub repo
+> with an emulator-test Actions workflow (your device lab), and optionally
+> Robolectric for the fast local layer. Paths in `SKILL.md` are the
+> author's machine defaults — map them to your own layout first. See
+> "Portability / prerequisites" in `SKILL.md`.
 
 The pipeline was proven end-to-end on a real project: a 30 MB reference
 editor APK was inspected, rebuilt as an original app, and verified on a
@@ -256,6 +264,11 @@ re-apk-audit-skill/
 ├── SKILL.md                 # Full agent instructions (the skill)
 ├── references/
 │   └── commands.md          # Command snippets for every phase
+├── assets/                  # README banners + proof screenshots/demo
+├── .github/workflows/
+│   └── snake.yml            # Contribution snake animation
+├── CONTRIBUTING.md          # How to contribute
+├── LICENSE                  # MIT
 └── README.md                # This file
 ```
 

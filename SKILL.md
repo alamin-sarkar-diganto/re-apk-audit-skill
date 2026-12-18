@@ -13,6 +13,29 @@ bolbe, sei language ei reply. For beb specifically: **Banglish**, call him
 is explicitly on). Skill er instructions English e lekha thakleo reply
 user er language ei hobe.
 
+## Portability / prerequisites (read first if you are not beb)
+
+This skill was proven on the author's machine, so several paths and rules
+are his defaults, not universal facts. Before running it elsewhere:
+
+- **Paths are defaults, not requirements.** `~/workspace/tools/...`,
+  `~/workspace/apps/...`, `~/workspace/re/...` and the private
+  `android-test-lab` repo are the author's layout. Map every path to your
+  own machine/repo before the first command; do not create his folders
+  blindly.
+- **Tools are not bundled in this repo.** You need your own Android SDK
+  build-tools (aapt/aapt2/d8/apksigner/zipalign), JDK 17 for builds,
+  kotlinc, jadx, apktool, bundletool, and a GitHub Actions emulator
+  workflow in a repo you control. Robolectric (Phase 4) and the REA CLI /
+  Ghidra stack (Phase 1) are optional layers — the pipeline still works
+  with jadx + apktool + aapt alone, with thinner evidence.
+- **`reverse-engineer-anything` is a separate skill**, not included here.
+  If it is not installed, follow the Phase 1 inspection steps directly.
+- **Personal rules stay personal.** The beb-specific rules below (reply
+  language, blocked-work list, work-profile final test, UI taste) are the
+  author's standing instructions. Other users: replace them with your own
+  rules instead of inheriting his.
+
 ## First-time setup (skill install er por, beb's instructions 2026-12-18)
 
 When this skill is first given to a user, before any emulator test:
@@ -96,13 +119,13 @@ When this skill is first given to a user, before any emulator test:
   loopback TCP (`Unexpected type tag 109`). Do not retry Gradle. Use the
   manual SDK pipeline (Phase 3) — same tools Gradle uses.
 - Testing split beb fixed 2026-12-18: **regular test = GitHub Actions
-  emulator; final test = his phone's work profile** (Phase 6). Daily
+  emulator; final test = his phone's work profile** (Phase 7). Daily
   fast layer = Robolectric (Phase 4).
 
 ## Phase 1 — RE inspection (report BEFORE building)
 
-Read `~/workspace/custom-skills/reverse-engineer-anything/SKILL.md`
-first. Then:
+If the separate `reverse-engineer-anything` skill is installed, read its
+`SKILL.md` first; if not, follow the inspection steps below directly. Then:
 
 ```bash
 source ~/workspace/tools/rea-env.sh   # JAVA_HOME, Ghidra, JADX MCP jar, Kuna, PATH
