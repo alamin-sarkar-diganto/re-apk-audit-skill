@@ -32,6 +32,47 @@ emulator screenshots.**
 
 ---
 
+
+---
+
+## Quick Start
+
+**In one line:** give your AI agent a reference APK (or just an app idea) —
+it inspects, rebuilds with original code/assets, builds APK+AAB, and proves
+the result with real emulator screenshots.
+
+Install the skill into your agent's skills folder:
+
+```bash
+git clone https://github.com/alamin-sarkar-diganto/re-apk-audit-skill.git
+cp -r re-apk-audit-skill ~/.muse/skills/re-apk-audit   # or your agent's skills dir
+```
+
+Then just talk to your agent:
+
+```text
+Route A: "Here is a reference APK. Inspect it, tell me what can and
+          cannot match, then rebuild it feature-for-feature."
+Route B: "Build me a brand-new Android app: <your idea>. No reference APK."
+```
+
+Example output you get back at every step — not claims, evidence:
+
+```text
+Phase 1  RE inspection report   manifest · permissions · feature inventory · limits up front
+Phase 3  Clean-room rebuild     original code/icons/assets, clean minimal UI, no ads
+Phase 4  APK + AAB              kotlinc -> d8 -> aapt2 -> zipalign -> apksigner
+Phase 5  Emulator proof         install -> launch -> tap every panel -> screenshot each one
+Phase 6  Screenshot audit       reference vs rebuild, difference list, polish, re-proof
+```
+
+Proven on a real 30 MB reference editor: rebuilt as a **1.5 MB** original
+app, emulator-verified in ~3.5 minutes. See [Proof, Not Promises](#proof-not-promises).
+
+> ⭐ If this workflow saves you a device lab, a star helps other Android
+> developers find it.
+
+
 <img src="assets/wave.svg" width="100%"/>
 
 ## Overview
