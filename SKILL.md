@@ -199,7 +199,8 @@ screenshot proof. Never blind-fix.
   `activity`. Triggers: workflow_dispatch + push touching `apk/**`.
 - Script: `adb install apk/app.apk`, launch, sleep, screencap
   `screenshot.png`, UI hierarchy dump `ui.xml`, logcat tail, process
-  alive check. Artifacts: screenshot + ui + logcat.
+  alive check. Artifacts: screenshot + ui + logcat. Install success is
+  not launch proof — the first-screen screenshot + alive process are.
 - Local alternative: Android Studio emulator or a real device over adb —
   same script steps, same artifacts.
 - Limits to state: fresh phone every run, scripted taps only (no live
@@ -284,3 +285,5 @@ relay/route has not been tested against their phone yet, say so plainly.
 - `templates/emulator-test.yml` — GitHub Actions emulator workflow.
 - `templates/audit-report.md` — delivery/audit report template.
 - `templates/bug-report.md` — bug report template.
+- `examples/sample-audit-report.md` — filled-in evidence-pack example.
+- `docs/troubleshooting.md` — emulator/signing/build/Actions fixes; check here before retrying a failed phase.
