@@ -27,11 +27,21 @@ emulator screenshots.**
 [![Match](https://img.shields.io/badge/feature%20copy-99%25-FF5A3C?style=flat-square)](#)
 [![Ads](https://img.shields.io/badge/ads-none-22c55e?style=flat-square)](#)
 [![License](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](#)
+[![Stars](https://img.shields.io/github/stars/alamin-sarkar-diganto/re-apk-audit-skill?style=flat-square&color=FF5A3C)](https://github.com/alamin-sarkar-diganto/re-apk-audit-skill/stargazers)
+[![Forks](https://img.shields.io/github/forks/alamin-sarkar-diganto/re-apk-audit-skill?style=flat-square&color=7C3AED)](https://github.com/alamin-sarkar-diganto/re-apk-audit-skill/forks)
+[![Last commit](https://img.shields.io/github/last-commit/alamin-sarkar-diganto/re-apk-audit-skill?style=flat-square&color=22c55e)](https://github.com/alamin-sarkar-diganto/re-apk-audit-skill/commits/main)
+[![Issues](https://img.shields.io/github/issues/alamin-sarkar-diganto/re-apk-audit-skill?style=flat-square&color=2088FF)](https://github.com/alamin-sarkar-diganto/re-apk-audit-skill/issues)
 
 </div>
 
 ---
 
+## Contents
+
+- [Quick Start](#quick-start) · [Overview](#overview) · [Pipeline](#pipeline)
+- [Proof, Not Promises](#proof-not-promises) · [Features](#features)
+- [First-Time Setup](#first-time-setup) · [Examples](examples/) · [Troubleshooting](docs/troubleshooting.md)
+- [Roadmap](#roadmap) · [FAQ](#faq) · [Star History](#star-history) · [License](#license)
 
 ---
 
@@ -265,6 +275,18 @@ minimal professional layout, verified by screenshot audit.
 
 <img src="assets/wave.svg" width="100%"/>
 
+## Examples & Troubleshooting
+
+- **[Sample audit report](examples/sample-audit-report.md)** — a filled-in
+  example of the evidence pack every run delivers (badging, signature,
+  screenshot checklist, honest limits).
+- **[Examples index](examples/README.md)** — sample prompts for both
+  routes and what output to expect at each phase.
+- **[Troubleshooting](docs/troubleshooting.md)** — emulator, signing,
+  build-tools and Actions-minutes problems, with fixes.
+
+<img src="assets/wave.svg" width="100%"/>
+
 ## Roadmap
 
 - [x] RE inspection + match-feasibility report
@@ -321,9 +343,14 @@ re-apk-audit-skill/
 │   ├── emulator-test.yml    # GitHub Actions emulator workflow
 │   ├── audit-report.md      # Delivery/audit report template
 │   └── bug-report.md        # Bug report template
+├── examples/                # Sample audit report + sample prompts
+├── docs/
+│   └── troubleshooting.md   # Common problems and fixes
 ├── assets/                  # README banners + proof screenshots/demo
-├── .github/workflows/
-│   └── snake.yml            # Contribution snake animation
+├── .github/
+│   ├── ISSUE_TEMPLATE/      # Bug report + feature request forms
+│   ├── pull_request_template.md
+│   └── workflows/snake.yml  # Contribution snake animation
 ├── CONTRIBUTING.md          # How to contribute
 ├── LICENSE                  # MIT
 └── README.md                # This file
@@ -365,6 +392,16 @@ re-apk-audit-skill/
 <img src="https://github-readme-activity-graph.vercel.app/graph?username=alamin-sarkar-diganto&theme=tokyo-night&hide_border=true&bg_color=121216&color=FF5A3C&line=7C3AED&point=ffffff&area=true" width="100%" alt="Activity graph"/>
 
 <img src="https://github-profile-trophy.vercel.app/?username=alamin-sarkar-diganto&theme=tokyonight&no-frame=true&no-bg=true&column=7" alt="Trophies"/>
+
+</div>
+
+<img src="assets/wave.svg" width="100%"/>
+
+## Star History
+
+<div align="center">
+
+[![Star History Chart](https://api.star-history.com/svg?repos=alamin-sarkar-diganto/re-apk-audit-skill&type=Date)](https://star-history.com/#alamin-sarkar-diganto/re-apk-audit-skill&Date)
 
 </div>
 

@@ -1,0 +1,17 @@
+name: Feature request
+description: Suggest a new phase, template, or workflow improvement
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What is hard or impossible with the current workflow?
+    validations: {required: true}
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+      description: Keep the core rules — clean-room, limits up front, screenshot proof.
+    validations: {required: true}

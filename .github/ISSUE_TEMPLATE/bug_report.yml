@@ -1,0 +1,28 @@
+name: Bug report
+description: Something in the skill, templates, or workflow broke
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did the agent do, and what did you expect instead?
+    validations: {required: true}
+  - type: textarea
+    id: phase
+    attributes:
+      label: Which phase?
+      placeholder: "Phase 1 RE inspection / Phase 4 build / Phase 5 emulator / ..."
+    validations: {required: true}
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: Paste the error output, logcat tail, or screenshot names. No tokens or private APKs.
+    validations: {required: true}
+  - type: input
+    id: env
+    attributes:
+      label: Environment
+      placeholder: "Agent + model, Android API level, build-tools version"
