@@ -287,3 +287,34 @@ relay/route has not been tested against their phone yet, say so plainly.
 - `templates/bug-report.md` — bug report template.
 - `examples/sample-audit-report.md` — filled-in evidence-pack example.
 - `docs/troubleshooting.md` — emulator/signing/build/Actions fixes; check here before retrying a failed phase.
+
+## Scripts (use these first — do not hand-roll)
+
+Runnable helpers in `scripts/`, tested on real APKs/screenshots:
+
+- **Phase 1 inspection, one command:**
+  `python3 scripts/inspect_apk.py <app.apk>` — package, version,
+  min/target SDK, permissions, exported components, native ABIs, dex,
+  `resources.arsc` compression, signing entries, SHA-256. Pure stdlib
+  (parses binary AndroidManifest.xml itself; no aapt needed).
+  `--md` for a report-ready Markdown block, `--json` for
+  machine-readable output (schema: `docs/json-schema.md`) so another
+  agent can parse it. Inferred exports (`exported_source:
+  inferred-from-intent-filter`) are audit findings — call them out.
+- **Phase 6 diff scoring:**
+  `python3 scripts/diff_score.py reference.png rebuild.png --diff-out diff.png`
+  — similarity score /100, changed-pixel %, diff heatmap. Report the
+  score per panel in the audit; "looks close" without a number is not
+  evidence. `--min-score` gates CI. Requires Pillow.
+- **One-command install:** `scripts/install.sh` (see README Quick
+  Start); re-running it updates an existing install.
+
+## Templates added for hardening
+
+- `templates/emulator-matrix.yml` — API 26/30/34 matrix workflow
+  (docs: `docs/multi-device-matrix.md`). Use for release candidates;
+  single-level `emulator-test.yml` for iteration.
+- `templates/CrashHandler.kt` — in-app crash log screen for rebuilds
+  (docs: `docs/crash-handler.md`). Include it so a user's
+  "keep stopping" report comes back with a stack trace. Install
+  success is not launch proof — this is how device crashes get proven.

@@ -54,9 +54,12 @@ the result with real emulator screenshots.
 Install the skill into your agent's skills folder:
 
 ```bash
-git clone https://github.com/alamin-sarkar-diganto/re-apk-audit-skill.git
-cp -r re-apk-audit-skill ~/.muse/skills/re-apk-audit   # or your agent's skills dir
+curl -fsSL https://raw.githubusercontent.com/alamin-sarkar-diganto/re-apk-audit-skill/main/scripts/install.sh | bash
 ```
+
+One command installs (or updates) the skill into `~/.muse/skills/re-apk-audit`
+— set `SKILLS_DIR` for a different agent skills folder. Manual alternative:
+`git clone` this repo into your skills directory.
 
 Then just talk to your agent:
 
@@ -275,6 +278,22 @@ minimal professional layout, verified by screenshot audit.
 
 <img src="assets/wave.svg" width="100%"/>
 
+## Scripts
+
+Real runnable helpers, not just instructions:
+
+```bash
+python3 scripts/inspect_apk.py app.apk          # Phase 1 report in one command
+python3 scripts/inspect_apk.py app.apk --json   # machine-readable (docs/json-schema.md)
+python3 scripts/diff_score.py ref.png new.png --diff-out diff.png   # Phase 6 score /100
+```
+
+Plus hardening templates: `templates/emulator-matrix.yml` (API 26/30/34,
+[guide](docs/multi-device-matrix.md)) and `templates/CrashHandler.kt`
+(in-app crash log screen, [guide](docs/crash-handler.md)).
+
+<img src="assets/wave.svg" width="100%"/>
+
 ## Examples & Troubleshooting
 
 - **[Sample audit report](examples/sample-audit-report.md)** — a filled-in
@@ -293,10 +312,10 @@ minimal professional layout, verified by screenshot audit.
 - [x] APK/AAB build without Gradle
 - [x] GitHub emulator screenshot audit
 - [x] Clean minimal professional UI rules
-- [ ] Multi-device emulator matrix (API 26 / 30 / 34)
-- [ ] Automated panel-by-panel diff scoring
+- [x] Multi-device emulator matrix (API 26 / 30 / 34)
+- [x] Automated panel-by-panel diff scoring
 - [x] Portable templates (config, build script, emulator workflow, reports)
-- [ ] One-command skill installer
+- [x] One-command skill installer
 
 <img src="assets/wave.svg" width="100%"/>
 
@@ -341,11 +360,20 @@ re-apk-audit-skill/
 │   ├── config.example.env   # Your paths/config template
 │   ├── build-apk.sh         # Manual no-Gradle APK+AAB build
 │   ├── emulator-test.yml    # GitHub Actions emulator workflow
+│   ├── emulator-matrix.yml  # API 26/30/34 matrix workflow
+│   ├── CrashHandler.kt      # In-app crash log screen template
 │   ├── audit-report.md      # Delivery/audit report template
 │   └── bug-report.md        # Bug report template
+├── scripts/
+│   ├── inspect_apk.py       # Phase 1 one-command APK inspection (--json/--md)
+│   ├── diff_score.py        # Phase 6 screenshot similarity score + heatmap
+│   └── install.sh           # One-command installer/updater
 ├── examples/                # Sample audit report + sample prompts
 ├── docs/
-│   └── troubleshooting.md   # Common problems and fixes
+│   ├── troubleshooting.md   # Common problems and fixes
+│   ├── multi-device-matrix.md  # API 26/30/34 emulator matrix guide
+│   ├── crash-handler.md     # In-app crash log template guide
+│   └── json-schema.md       # inspect_apk.py --json schema
 ├── assets/                  # README banners + proof screenshots/demo
 ├── .github/
 │   ├── ISSUE_TEMPLATE/      # Bug report + feature request forms

@@ -1,0 +1,71 @@
+# Multi-device emulator matrix: same APK on API 26 / 30 / 34.
+# Copy to .github/workflows/emulator-matrix.yml in YOUR test-lab repo.
+# Push an APK as apk/app.apk (or run manually). Each API level installs,
+# launches, screenshots, and uploads evidence as its own artifact.
+# Reference APKs from other developers: private repo only.
+# Docs: docs/multi-device-matrix.md
+name: emulator-matrix
+on:
+  workflow_dispatch:
+    inputs:
+      package:
+        description: "App package to launch"
+        required: true
+        default: "com.example.app"
+      activity:
+        description: "Launchable activity"
+        required: true
+        default: ".MainActivity"
+  push:
+    paths:
+      - "apk/**"
+      - ".github/workflows/emulator-matrix.yml"
+jobs:
+  emulator:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        api-level: [26, 30, 34]
+    env:
+      PKG: ${{ inputs.package || 'com.example.app' }}
+      ACT: ${{ inputs.activity || '.MainActivity' }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' \
+            | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Run emulator test (API ${{ matrix.api-level }})
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api-level }}
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          disable-animations: true
+          script: |
+            adb install -r apk/app.apk
+            adb shell am start -n "$PKG/$ACT"
+            sleep 8
+            adb shell screencap -p /sdcard/screenshot.png
+            adb pull /sdcard/screenshot.png screenshot-api${{ matrix.api-level }}.png
+            adb shell uiautomator dump /sdcard/ui.xml || true
+            adb pull /sdcard/ui.xml ui-api${{ matrix.api-level }}.xml || true
+            adb logcat -d | tail -200 > logcat-api${{ matrix.api-level }}.txt || true
+            adb shell pidof "$PKG" > alive-api${{ matrix.api-level }}.txt || echo "process not running" > alive-api${{ matrix.api-level }}.txt
+      - name: Upload evidence (API ${{ matrix.api-level }})
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: emulator-evidence-api${{ matrix.api-level }}
+          if-no-files-found: warn
+          path: |
+            screenshot-api${{ matrix.api-level }}.png
+            ui-api${{ matrix.api-level }}.xml
+            logcat-api${{ matrix.api-level }}.txt
+            alive-api${{ matrix.api-level }}.txt
