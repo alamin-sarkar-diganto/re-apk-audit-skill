@@ -3,7 +3,7 @@
 <img src="assets/banner-neon.webp" width="100%" alt="re-apk-audit animated banner"/>
 
 <a href="https://github.com/alamin-sarkar-diganto/re-apk-audit-skill">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=20&duration=2600&pause=900&color=FF5A3C&center=true&vCenter=true&width=720&lines=Inspect+the+reference+APK;Rebuild+it+99%25+feature-for-feature;Clean+%C2%B7+Minimal+%C2%B7+Professional+UI;Prove+it+with+emulator+screenshots" alt="Typing SVG"/>
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=20&duration=2600&pause=900&color=FF5A3C&center=true&vCenter=true&width=720&lines=Inspect+the+reference+APK;Rebuild+it+feature-for-feature+%28target%29;Clean+%C2%B7+Minimal+%C2%B7+Professional+UI;Prove+it+with+emulator+screenshots" alt="Typing SVG"/>
 </a>
 
 </div>
@@ -24,7 +24,7 @@ emulator screenshots.**
 [![Platform](https://img.shields.io/badge/platform-Android-3DDC84?style=flat-square&logo=android&logoColor=white)](#)
 [![CI](https://img.shields.io/badge/test-GitHub%20Actions%20Emulator-2088FF?style=flat-square&logo=githubactions&logoColor=white)](#)
 [![UI](https://img.shields.io/badge/UI-clean%20%C2%B7%20minimal%20%C2%B7%20professional-121216?style=flat-square)](#)
-[![Match](https://img.shields.io/badge/feature%20copy-99%25-FF5A3C?style=flat-square)](#)
+[![Match](https://img.shields.io/badge/feature%20match-target%2C%20not%20a%20guarantee-FF5A3C?style=flat-square)](#)
 [![Ads](https://img.shields.io/badge/ads-none-22c55e?style=flat-square)](#)
 [![License](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](#)
 [![Stars](https://img.shields.io/github/stars/alamin-sarkar-diganto/re-apk-audit-skill?style=flat-square&color=FF5A3C)](https://github.com/alamin-sarkar-diganto/re-apk-audit-skill/stargazers)
@@ -41,6 +41,7 @@ emulator screenshots.**
 - [Quick Start](#quick-start) · [Overview](#overview) · [Pipeline](#pipeline)
 - [Proof, Not Promises](#proof-not-promises) · [Features](#features)
 - [First-Time Setup](#first-time-setup) · [Examples](examples/) · [Troubleshooting](docs/troubleshooting.md)
+- [Security](#security--handling-untrusted-apks) · [Tests & CI](#tests--ci)
 - [Roadmap](#roadmap) · [FAQ](#faq) · [Star History](#star-history) · [License](#license)
 
 ---
@@ -58,8 +59,30 @@ curl -fsSL https://raw.githubusercontent.com/alamin-sarkar-diganto/re-apk-audit-
 ```
 
 One command installs (or updates) the skill into `~/.muse/skills/re-apk-audit`
-— set `SKILLS_DIR` for a different agent skills folder. Manual alternative:
-`git clone` this repo into your skills directory.
+— set `SKILLS_DIR` for a different agent skills folder.
+
+**Inspect before you run (recommended):** piping a remote script into
+`bash` runs whatever the server sends. The safer equivalent — download,
+read it, then run it:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/alamin-sarkar-diganto/re-apk-audit-skill/main/scripts/install.sh -o install.sh
+less install.sh        # read it first
+bash install.sh
+```
+
+**Pin what you install:** the one-liner tracks `main`, which changes.
+For a reproducible install, clone at a pinned commit/tag instead and
+update deliberately:
+
+```bash
+REPO_REF=<tag-or-commit-you-reviewed> bash install.sh
+# or manually:
+git clone https://github.com/alamin-sarkar-diganto/re-apk-audit-skill.git ~/.muse/skills/re-apk-audit
+git -C ~/.muse/skills/re-apk-audit checkout <commit-or-tag-you-reviewed>
+```
+
+Manual alternative: `git clone` this repo into your skills directory.
 
 Then just talk to your agent:
 
@@ -112,7 +135,8 @@ emulator, without a physical device, and without paid services.
 > document, not an installer. In the agent environment you need Android SDK
 > build-tools, JDK 17, kotlinc, jadx, apktool, bundletool, a GitHub repo
 > with an emulator-test Actions workflow (your device lab), and optionally
-> Robolectric for the fast local layer. All paths come from your own
+> Robolectric (experimental) for the fast local layer. Tool versions
+> are pinned in `tools.lock`. All paths come from your own
 > `config.env` (copy `templates/config.example.env`); see
 > `references/setup.md` for installation and verification.
 
@@ -127,7 +151,7 @@ GitHub-hosted Android emulator with screenshot evidence at every step.
 ```mermaid
 flowchart LR
     A[Reference APK] --> B[RE Inspection]
-    B --> C[99% Match Report]
+    B --> C[Match-Feasibility Report]
     C --> D[Clean-room Rebuild]
     D --> E[APK + AAB Build]
     E --> F[GitHub Emulator]
@@ -168,7 +192,7 @@ Reference APK
 
 <img src="assets/wave.svg" width="100%"/>
 
-<img src="assets/banner-minimal.webp" width="100%" alt="99% feature copy banner"/>
+<img src="assets/banner-minimal.webp" width="100%" alt="Feature-match target banner"/>
 
 ## Proof, Not Promises
 
@@ -213,7 +237,7 @@ minimal professional layout, verified by screenshot audit.
 | Reference APK inspected | 30 MB, native Java, 100+ fonts, 400+ stickers |
 | Rebuild size | **1.5 MB** APK + AAB |
 | Emulator test run | ~3.5 min, install → launch → screenshot proof |
-| Feature target | **99%** — panels, tools, workflow |
+| Feature target | **99% target** — panels, tools, workflow (a target to verify panel-by-panel, not a guarantee) |
 | Ads / billing | None — everything unlocked |
 
 <img src="assets/wave.svg" width="100%"/>
@@ -223,9 +247,12 @@ minimal professional layout, verified by screenshot audit.
 - **Reverse engineering inspection** — manifest, permissions, tech stack,
   screen/feature inventory, and a match-feasibility report *before* any
   code is written.
-- **99% feature-copy target** — every feature, panel, tool order, and UX
-  flow of the reference, verified panel by panel. The remaining 1% is
-  original code, original generated icons/assets, original name, no ads.
+- **99% feature-match target** — the goal is every feature, panel, tool
+  order, and UX flow of the reference, verified panel by panel. It is a
+  target, not a guarantee: what cannot match (server features, branded
+  assets, big-game graphics) is stated up front in the Phase 1 report.
+  The remainder is always original code, original generated
+  icons/assets, original name, no ads.
 - **Clean, minimal, professional UI** — generous spacing, no clutter,
   user-friendly navigation. **No emoji in the app UI**; icons only, and
   always self-generated/drawn icons.
@@ -236,8 +263,10 @@ minimal professional layout, verified by screenshot audit.
   panel.
 - **Screenshot audit loop** — reference app and rebuild run side by side;
   concrete difference list, polish, re-run, proof.
-- **Robolectric layer** — fast JVM UI/logic tests with native-graphics
-  screenshots for daily iteration.
+- **Robolectric layer (experimental)** — optional fast JVM UI/logic
+  tests with native-graphics screenshots for daily iteration. Guidance
+  only, not bundled/tested; emulator proof is the gate (see SKILL.md
+  Phase 4 for the minimal setup).
 - **Replies in the user's language** — instructions are written in English,
   conversation follows the user.
 
@@ -286,9 +315,21 @@ Real runnable helpers, not just instructions:
 python3 scripts/inspect_apk.py app.apk          # Phase 1 report in one command
 python3 scripts/inspect_apk.py app.apk --json   # machine-readable (docs/json-schema.md)
 python3 scripts/diff_score.py ref.png new.png --diff-out diff.png   # Phase 6 score /100
+# Aspect-ratio mismatch fails by default; --allow-resize only when understood.
+# --min-score <n> gates CI (exit 1 below, 2 on error).
 ```
 
-Plus hardening templates: `templates/emulator-matrix.yml` (API 26/30/34,
+`inspect_apk.py` treats the APK as untrusted input: bounded processing
+caps (oversized input is rejected, exit `2`, no partial JSON),
+`schema_version` in `--json` output, `signing.verified` only `true`
+when `apksigner verify` actually ran and succeeded (presence of
+signing entries is not verification), unknown exported state reported
+as `exported: null` + a warning instead of guessed, and duplicate zip
+entries flagged. Schema: `docs/json-schema.md`.
+Builds default to `TARGET_SDK=36`; tool versions are pinned in
+`tools.lock`.
+
+Plus hardening templates: `templates/emulator-matrix.yml` (API 26/34/36,
 [guide](docs/multi-device-matrix.md)) and `templates/CrashHandler.kt`
 (in-app crash log screen, [guide](docs/crash-handler.md)).
 
@@ -306,13 +347,55 @@ Plus hardening templates: `templates/emulator-matrix.yml` (API 26/30/34,
 
 <img src="assets/wave.svg" width="100%"/>
 
+## Security — handling untrusted APKs
+
+A reference APK is untrusted input: inspecting it means parsing hostile
+data, and running it means executing someone else's code. The full
+rules live in [SKILL.md](SKILL.md#untrusted-apk-handling-read-before-phase-1);
+in short:
+
+- Inspect in an **isolated workdir**, with **no secrets in the
+  environment** (no tokens, keystore passwords, or API keys exported).
+- **Never execute an unknown APK on the host** — emulator/device lab
+  only, **network off** for untrusted references where possible.
+- jadx/apktool parse attacker-controlled data: run them with a timeout
+  on the pinned versions in `tools.lock`; a parser crash is a finding.
+- Never blindly `unzip` a split bundle — check for path-traversal
+  (`..`, absolute paths) and symlink entries first.
+- Reference APKs and all artifacts (decompiled output, screenshots,
+  `ui.xml`, logcat) go in a **private repo only**; **redact logcat**
+  before uploading or sharing it anywhere else.
+
+<img src="assets/wave.svg" width="100%"/>
+
+## Tests & CI
+
+[![CI](https://img.shields.io/badge/test-GitHub%20Actions%20Emulator-2088FF?style=flat-square&logo=githubactions&logoColor=white)](#tests--ci)
+
+The emulator proof runs in **your** test-lab repo's GitHub Actions
+(copy `templates/emulator-test.yml`, or `templates/emulator-matrix.yml`
+for the API 26/34/36 matrix) — that is the CI this skill is built
+around. The alive check is a gate: a dead process fails the job while
+evidence artifacts still upload.
+
+Quick local smoke checks for the bundled scripts (no emulator needed):
+
+```bash
+python3 scripts/inspect_apk.py --help
+python3 scripts/inspect_apk.py app.apk --json   # schema: docs/json-schema.md
+python3 scripts/diff_score.py ref.png new.png --min-score 90
+bash -n scripts/install.sh templates/build-apk.sh
+```
+
+<img src="assets/wave.svg" width="100%"/>
+
 ## Roadmap
 
 - [x] RE inspection + match-feasibility report
 - [x] APK/AAB build without Gradle
 - [x] GitHub emulator screenshot audit
 - [x] Clean minimal professional UI rules
-- [x] Multi-device emulator matrix (API 26 / 30 / 34)
+- [x] Multi-device emulator matrix (API 26 / 34 / 36)
 - [x] Automated panel-by-panel diff scoring
 - [x] Portable templates (config, build script, emulator workflow, reports)
 - [x] One-command skill installer
@@ -360,7 +443,7 @@ re-apk-audit-skill/
 │   ├── config.example.env   # Your paths/config template
 │   ├── build-apk.sh         # Manual no-Gradle APK+AAB build
 │   ├── emulator-test.yml    # GitHub Actions emulator workflow
-│   ├── emulator-matrix.yml  # API 26/30/34 matrix workflow
+│   ├── emulator-matrix.yml  # API 26/34/36 matrix workflow
 │   ├── CrashHandler.kt      # In-app crash log screen template
 │   ├── audit-report.md      # Delivery/audit report template
 │   └── bug-report.md        # Bug report template
@@ -371,7 +454,7 @@ re-apk-audit-skill/
 ├── examples/                # Sample audit report + sample prompts
 ├── docs/
 │   ├── troubleshooting.md   # Common problems and fixes
-│   ├── multi-device-matrix.md  # API 26/30/34 emulator matrix guide
+│   ├── multi-device-matrix.md  # API 26/34/36 emulator matrix guide
 │   ├── crash-handler.md     # In-app crash log template guide
 │   └── json-schema.md       # inspect_apk.py --json schema
 ├── assets/                  # README banners + proof screenshots/demo
@@ -379,6 +462,7 @@ re-apk-audit-skill/
 │   ├── ISSUE_TEMPLATE/      # Bug report + feature request forms
 │   ├── pull_request_template.md
 │   └── workflows/snake.yml  # Contribution snake animation
+├── tools.lock               # Pinned jadx/apktool/kotlinc/bundletool versions
 ├── CONTRIBUTING.md          # How to contribute
 ├── LICENSE                  # MIT
 └── README.md                # This file
@@ -456,6 +540,6 @@ Built with care · Clean UI · Honest limits · Screenshot proof
 
 <div align="center">
 
-<img src="assets/banner-3d.webp" width="100%" alt="99% feature copy animated banner"/>
+<img src="assets/banner-3d.webp" width="100%" alt="Feature-match target animated banner"/>
 
 </div>

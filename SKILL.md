@@ -82,12 +82,15 @@ Read `references/setup.md` and verify every tool before Phase 1. Minimum:
 | bundletool | Build/validate AAB | For AAB |
 | adb | Emulator/device control | Yes |
 | GitHub account + repo with Actions | Emulator device lab | If no local emulator/device |
-| Robolectric | Fast local UI tests | Optional |
+| Robolectric | Fast local UI tests | Optional, experimental (Phase 4) |
 | REA CLI / Ghidra / Frida / mitmproxy | Deep RE evidence | Optional |
 
 Configure your paths once in a config file (see
 `templates/config.example.env`) and source it in every phase instead of
-hard-coding paths. Never ask the user for tokens/passwords in chat; use
+hard-coding paths. Use the pinned tool versions in `tools.lock`
+(jadx, apktool, kotlinc, bundletool) so runs are reproducible; where a
+hash is marked `TODO-verify`, verify it against the upstream release
+before first use — do not trust an unverified download. Never ask the user for tokens/passwords in chat; use
 the platform's secure connection flow. Reference APKs from other
 developers belong in a **private** repo only — never push them public.
 
@@ -95,6 +98,47 @@ developers belong in a **private** repo only — never push them public.
 but everything pushed is visible; private = code/APK hidden, free minutes
 limited (free plan: 2,000 min/month, one emulator run ≈ 3.5 min ≈ 500
 tests). Ask the user before creating either.
+
+## Untrusted APK handling (read before Phase 1)
+
+Treat every user-supplied reference APK as **untrusted input**, even when
+the user trusts it. Inspection is parsing hostile data; running it is
+executing someone else's code.
+
+- **Isolated workdir:** inspect in a fresh, dedicated directory (e.g.
+  under `$RE_DIR/<appname>/`), never in a repo checkout, home directory,
+  or anywhere with credentials. Delete or archive it deliberately when
+  done; do not let extracted files mix with your rebuild.
+- **No secrets in the environment:** run inspection/decompile commands
+  with a clean environment — no GitHub tokens, keystore passwords, API
+  keys, or cloud credentials exported. Source `config.env` for paths
+  only; it must never contain secrets (see `references/commands.md`).
+- **Never execute an unknown APK on the host.** No `java -jar`, no
+  native `.so` loading, no running extracted scripts/binaries. The only
+  execution is inside the emulator/device lab (Phase 2), and for an
+  untrusted reference prefer **network off** there (airplane mode /
+  Wi-Fi + mobile data disabled before launch) unless the walkthrough
+  genuinely needs connectivity — say so in the report either way.
+- **Parser risk:** jadx and apktool parse attacker-controlled dex,
+  resources, and XML; a crafted APK can crash or hang them, and parser
+  bugs are a real attack surface. Run them with a timeout and bounded
+  memory/disk, in the isolated workdir, on pinned versions
+  (`tools.lock`). A parser crash is a finding to report, not something
+  to retry in a loop.
+- **Zip path-traversal guard:** never blindly `unzip` an APK or split
+  bundle (`.apks`/`.apkm`/`.xapk`). List entries first and reject
+  absolute paths, `..` components, and symlink entries before extracting
+  (snippet in `references/commands.md`); extract only inside the
+  isolated workdir.
+- **Private repo for artifacts:** the reference APK, decompiled output,
+  screenshots, `ui.xml`, and logcat go to a **private** repo only —
+  never a public repo, public artifact, or public issue attachment.
+- **Redact logcat before upload/share:** logcat can contain tokens,
+  URLs with credentials, email addresses, device identifiers, and file
+  paths. Scrub it (snippet in `references/commands.md`) and eyeball the
+  tail before it leaves the private repo.
+- Record `sha256sum` of exactly what you inspected, and report endpoint
+  names only — never credentials found inside the APK.
 
 ## Phase 1 — RE inspection (report BEFORE building)
 
@@ -161,9 +205,12 @@ take a screenshot").
 Stack guidance that keeps the build portable:
 
 - **Gradle route** (normal machines): standard Android project, min SDK
-  24, target 35. Use this when Gradle works.
+  24, target SDK 36 (`TARGET_SDK=36` is the default; override only for a
+  documented compatibility reason). Use this when Gradle works.
 - **Manual route** (no Gradle — e.g. restricted VMs where the Gradle
-  daemon cannot run): compile with kotlinc, dex with d8, link with
+  daemon cannot run): `templates/build-apk.sh` defaults to
+  `TARGET_SDK=36` (needs the `platforms;android-36` SDK package);
+  compile with kotlinc, dex with d8, link with
   aapt2, align, sign with apksigner. Template:
   `templates/build-apk.sh` (parameterized; read it before running).
   Pure framework Views + custom Canvas, programmatic UI, single/few
@@ -183,7 +230,14 @@ output, signature verification, emulator screenshot, `ui.xml` hierarchy
 dump, logcat tail, and toolchain + dependency versions with hashes for
 manual builds. No evidence pack = not done.
 
-## Phase 4 — Robolectric fast layer (optional, local)
+## Phase 4 — Robolectric fast layer (optional, experimental, local)
+
+> **Experimental:** this layer is guidance, not a bundled, tested setup.
+> It needs its own Gradle/test dependencies and can break with AGP/Kotlin
+> upgrades; if it does not come up quickly, skip it — Phases 5–6 are the
+> proof. Minimal setup: add Robolectric + JUnit as `testImplementation`
+> dependencies, annotate tests with `@RunWith(RobolectricTestRunner::class)`,
+> and enable native graphics mode for screenshot rendering.
 
 Run the activity on the JVM for every iteration: launch, screen text/UI,
 click logic, crash check, screenshot render. It does **not** prove phone
@@ -201,6 +255,16 @@ screenshot proof. Never blind-fix.
   `screenshot.png`, UI hierarchy dump `ui.xml`, logcat tail, process
   alive check. Artifacts: screenshot + ui + logcat. Install success is
   not launch proof — the first-screen screenshot + alive process are.
+- **Gate behaviour:** the alive check is a gate, not a note — if the
+  process is not running after launch (or the screenshot is missing),
+  the job **fails**, while the evidence artifacts still upload
+  (`if: always()`) so the crash logcat is available. A green run with a
+  dead process is a false pass; never weaken the gate to get one.
+- **Untrusted reference APK:** run it with networking off where the
+  walkthrough allows (airplane mode / Wi-Fi + mobile data disabled on
+  the emulator before launch) and in a **private** repo only; see
+  "Untrusted APK handling" below. Redact logcat before uploading or
+  sharing artifacts outside that private repo.
 - Local alternative: Android Studio emulator or a real device over adb —
   same script steps, same artifacts.
 - Limits to state: fresh phone every run, scripted taps only (no live
@@ -279,6 +343,8 @@ relay/route has not been tested against their phone yet, say so plainly.
 ## References
 
 - `references/setup.md` — tool install + verification in the agent's Linux environment.
+- `tools.lock` — pinned jadx/apktool/kotlinc/bundletool versions + URLs
+  (hashes marked `TODO-verify` until checked against upstream).
 - `references/commands.md` — command snippets for every phase.
 - `templates/config.example.env` — paths/config template.
 - `templates/build-apk.sh` — manual no-Gradle build template.
@@ -298,20 +364,44 @@ Runnable helpers in `scripts/`, tested on real APKs/screenshots:
   `resources.arsc` compression, signing entries, SHA-256. Pure stdlib
   (parses binary AndroidManifest.xml itself; no aapt needed).
   `--md` for a report-ready Markdown block, `--json` for
-  machine-readable output (schema: `docs/json-schema.md`) so another
-  agent can parse it. Inferred exports (`exported_source:
-  inferred-from-intent-filter`) are audit findings — call them out.
+  machine-readable output (schema: `docs/json-schema.md`, including
+  `schema_version`) so another agent can parse it.
+  - **Bounded processing:** caps on APK size (default 1 GiB), zip
+    entries (100,000), and decompressed manifest (64 MiB), tunable via
+    `--max-apk-size` / `--max-entries` / `--max-manifest-size`. An APK
+    over a cap is rejected (exit `2`, no partial JSON) instead of being
+    parsed with unbounded memory — report that plainly rather than
+    retrying blind; raise caps only for a trusted APK.
+  - `signing.verified` is `false` unless `apksigner verify` was
+    actually run and succeeded. Signing-block/JAR-entry presence is
+    inventoried, never presented as verification — do not claim a
+    signer from presence alone.
+  - Where the exported state is genuinely unknown (e.g. intent-filter
+    with no `android:exported` at target SDK ≥ 31), the component
+    reports `exported: null` plus a `warnings` entry instead of a
+    guessed value. Call every `null`/warning out as an audit finding.
+  - Duplicate zip entries are reported (`duplicate_entries` + a
+    warning): which copy a parser reads is ambiguous, so treat the
+    inspection as suspect until explained.
 - **Phase 6 diff scoring:**
   `python3 scripts/diff_score.py reference.png rebuild.png --diff-out diff.png`
   — similarity score /100, changed-pixel %, diff heatmap. Report the
   score per panel in the audit; "looks close" without a number is not
-  evidence. `--min-score` gates CI. Requires Pillow.
+  evidence. Requires Pillow.
+  - `--min-score <n>` gates CI: exit `1` below the score, `2` on error.
+    Images over `--max-pixels` (default 40 MP) are rejected before
+    decoding (decompression-bomb guard).
+  - **Aspect-ratio mismatch fails by default** (exit `2`) — screenshots
+    are not silently stretched. Pass `--allow-resize` only when the
+    difference is understood (e.g. different emulator densities), and
+    say so in the audit; a resized score is weaker evidence. Same
+    aspect ratio at a different size is resized and reported.
 - **One-command install:** `scripts/install.sh` (see README Quick
   Start); re-running it updates an existing install.
 
 ## Templates added for hardening
 
-- `templates/emulator-matrix.yml` — API 26/30/34 matrix workflow
+- `templates/emulator-matrix.yml` — API 26/34/36 matrix workflow
   (docs: `docs/multi-device-matrix.md`). Use for release candidates;
   single-level `emulator-test.yml` for iteration.
 - `templates/CrashHandler.kt` — in-app crash log screen for rebuilds

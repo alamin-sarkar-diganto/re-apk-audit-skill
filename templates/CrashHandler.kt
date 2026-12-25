@@ -31,6 +31,7 @@ import kotlin.system.exitProcess
 
 object CrashHandler {
     private const val LOG_FILE = "last_crash.txt"
+    private const val MAX_LOG_BYTES = 64 * 1024 // F-13 cap
 
     fun install(context: Context) {
         val app = context.applicationContext
@@ -39,21 +40,24 @@ object CrashHandler {
             try {
                 val sw = StringWriter()
                 error.printStackTrace(PrintWriter(sw))
-                File(app.filesDir, LOG_FILE).writeText(
-                    "Thread: ${thread.name}\n" +
+                val full = "Thread: ${thread.name}\n" +
                     "Time: ${java.util.Date()}\n\n$sw"
+                File(app.filesDir, LOG_FILE).writeText(
+                    if (full.length > MAX_LOG_BYTES)
+                        full.take(MAX_LOG_BYTES) + "\n...[truncated]"
+                    else full
                 )
             } catch (_: Exception) { /* never crash the crash handler */ }
             previous?.uncaughtException(thread, error) ?: exitProcess(1)
         }
         // Show the previous crash once, on next launch.
+        // F-13: pass the file PATH, not the text (Intent extra size limit);
+        // activity deletes the log only after displaying it.
         val log = File(app.filesDir, LOG_FILE)
         if (log.exists() && log.length() > 0) {
-            val text = log.readText()
-            log.delete()
             app.startActivity(
                 Intent(app, CrashLogActivity::class.java)
-                    .putExtra(CrashLogActivity.EXTRA_LOG, text)
+                    .putExtra(CrashLogActivity.EXTRA_LOG_PATH, log.absolutePath)
                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
             )
         }
@@ -61,11 +65,14 @@ object CrashHandler {
 }
 
 class CrashLogActivity : Activity() {
-    companion object { const val EXTRA_LOG = "crash_log" }
+    companion object { const val EXTRA_LOG_PATH = "crash_log_path" }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        val log = intent.getStringExtra(EXTRA_LOG) ?: "(no log)"
+        val logFile = intent.getStringExtra(EXTRA_LOG_PATH)?.let { File(it) }
+        val log = logFile?.takeIf { it.exists() }?.readText()?.take(64 * 1024)
+            ?: "(no log)"
+        logFile?.delete() // delete only after reading for display
         val text = TextView(this).apply {
             this.text = "The app crashed last time. Please copy this log " +
                         "and send it to the developer:\n\n$log"

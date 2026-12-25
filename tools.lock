@@ -1,0 +1,36 @@
+# tools.lock — pinned tool versions for reproducible runs.
+#
+# Format: plain key=value lines (comments start with #).
+# Bump a version here and in references/setup.md in the same change.
+#
+# sha256=TODO-verify means the hash has NOT been verified against the
+# upstream release yet. Do not invent one: download from the URL below,
+# check the hash against the upstream release page/checksum file, then
+# replace TODO-verify with the verified hash in a reviewed change.
+# Until then, treat the download as unverified and say so in reports.
+
+# Android baseline (see references/setup.md)
+jdk.version=17
+android.target_sdk=36
+android.platform=android-36
+android.build_tools=36.0.0
+
+# jadx — decompile to readable Java
+jadx.version=1.5.7
+jadx.url=https://github.com/skylot/jadx/releases/download/v1.5.7/jadx-1.5.7.zip
+jadx.sha256=TODO-verify
+
+# apktool — manifest/resources decode
+apktool.version=3.0.3
+apktool.url=https://github.com/iBotPeaches/Apktool/releases/download/v3.0.3/apktool_3.0.3.jar
+apktool.sha256=TODO-verify
+
+# kotlinc — Kotlin compiler (manual build route; skip if using Gradle)
+kotlinc.version=2.5.0
+kotlinc.url=https://github.com/JetBrains/kotlin/releases/download/v2.5.0/kotlin-compiler-2.5.0.zip
+kotlinc.sha256=TODO-verify
+
+# bundletool — build/validate AAB
+bundletool.version=1.18.3
+bundletool.url=https://github.com/google/bundletool/releases/download/1.18.3/bundletool-all-1.18.3.jar
+bundletool.sha256=TODO-verify
