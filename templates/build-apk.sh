@@ -26,15 +26,24 @@ set -euo pipefail
 VERSION_CODE="${VERSION_CODE:-1}"
 VERSION_NAME="${VERSION_NAME:-1.0}"
 MIN_SDK="${MIN_SDK:-24}"
-TARGET_SDK="${TARGET_SDK:-35}"
+TARGET_SDK="${TARGET_SDK:-36}"
 KEYSTORE="${KEYSTORE:?set KEYSTORE to your own keystore}"
 KEY_ALIAS="${KEY_ALIAS:-androiddebugkey}"
 # Passwords come from the environment, never hard-code real ones here.
 KEYSTORE_PASS="${KEYSTORE_PASS:-android}"
 KEY_PASS="${KEY_PASS:-android}"
+# F-12: never silently ship debug-signed builds; passwords via env: only.
+if [ "$KEYSTORE_PASS" = "android" ] && [ "${ALLOW_DEBUG_SIGNING:-}" != "1" ]; then
+  echo "error: default debug keystore password in use. Set KEYSTORE_PASS/KEY_PASS" >&2
+  echo "       for a real keystore, or ALLOW_DEBUG_SIGNING=1 for a debug build." >&2
+  exit 1
+fi
+export KEYSTORE_PASS KEY_PASS
 
 export PATH="$JAVA_HOME/bin:$PATH"
 B="$APP_DIR/build"
+# F-06: clean build dir every run (guarded: only $APP_DIR/build).
+case "$B" in */build) rm -rf "$B" ;; *) echo "refusing to clean $B" >&2; exit 1 ;; esac
 mkdir -p "$B/classes" "$B/dex"
 
 echo "== compile =="
@@ -67,10 +76,11 @@ AAPT2_ARGS=(-o "$B/base-unsigned.apk" -I "$AJ"
 
 echo "== align + sign =="
 "$BT/zipalign" -f 4 "$B/base-unsigned.apk" "$B/aligned.apk"
+"$BT/zipalign" -c 4 "$B/aligned.apk" && echo ALIGN_OK
 "$BT/apksigner" sign --ks "$KEYSTORE" --ks-key-alias "$KEY_ALIAS" \
-  --ks-pass "pass:$KEYSTORE_PASS" --key-pass "pass:$KEY_PASS" \
+  --ks-pass env:KEYSTORE_PASS --key-pass env:KEY_PASS \
   --out "$B/$APP_NAME.apk" "$B/aligned.apk"
-"$BT/apksigner" verify "$B/$APP_NAME.apk" && echo SIGN_OK
+"$BT/apksigner" verify --verbose "$B/$APP_NAME.apk" && echo SIGN_OK
 "$BT/aapt" dump badging "$B/$APP_NAME.apk" | head -3
 
 if [ -n "${BUNDLETOOL:-}" ]; then
@@ -83,7 +93,8 @@ if [ -n "${BUNDLETOOL:-}" ]; then
     "${RES_FLAT[@]}"
   (cd "$B" && unzip -oq proto.apk AndroidManifest.xml resources.pb 'res/*' || true)
   mv "$B/AndroidManifest.xml" "$B/base/manifest/AndroidManifest.xml"
-  mv "$B/resources.pb" "$B/base/resources.pb"
+  # Code-only apps may have no resources.pb (F-06): only move if present.
+  [ -f "$B/resources.pb" ] && mv "$B/resources.pb" "$B/base/resources.pb"
   [ -d "$B/res" ] && mv "$B/res" "$B/base/res"
   cp "$B"/dex/classes*.dex "$B/base/dex/"
   # Assets must go in the base module too, or the AAB install loses them.

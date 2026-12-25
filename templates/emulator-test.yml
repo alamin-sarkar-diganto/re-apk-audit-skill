@@ -1,6 +1,6 @@
 # Copy to .github/workflows/emulator-test.yml in YOUR test-lab repo.
-# Push an APK as apk/app.apk (or run manually) to install, launch,
-# screenshot, and upload screenshot + ui.xml + logcat as artifacts.
+# Hard gate (F-05): install/launch/crash/blank-screen/missing-evidence
+# FAIL the job. Evidence is uploaded even on failure (if: always()).
 # Reference APKs from other developers: private repo only.
 name: emulator-test
 on:
@@ -18,17 +18,21 @@ on:
     paths:
       - "apk/**"
       - ".github/workflows/emulator-test.yml"
+permissions:
+  contents: read
 jobs:
   emulator:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
     env:
-      # Fallbacks: inputs.* only exist on workflow_dispatch; on push they
-      # are empty, so default to your app here (edit these two lines).
       PKG: ${{ inputs.package || 'com.example.app' }}
       ACT: ${{ inputs.activity || '.MainActivity' }}
     steps:
       - uses: actions/checkout@v4
+      - name: Validate inputs (F-11 shell-injection guard)
+        run: |
+          echo "$PKG" | grep -Eq '^[A-Za-z][A-Za-z0-9_]*(\.[A-Za-z][A-Za-z0-9_]*)+$' || { echo "invalid package: $PKG" >&2; exit 1; }
+          echo "$ACT" | grep -Eq '^\.?[A-Za-z][A-Za-z0-9_]*(\.[A-Za-z][A-Za-z0-9_]*)*$' || { echo "invalid activity: $ACT" >&2; exit 1; }
       - name: Enable KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' \
@@ -45,21 +49,35 @@ jobs:
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           disable-animations: true
           script: |
-            adb install -r apk/app.apk
-            adb shell am start -n "$PKG/$ACT"
+            set -e
+            fail() { echo "EMULATOR GATE FAIL: $1" >&2; adb logcat -d > logcat.txt || true; exit 1; }
+            adb install -r apk/app.apk || fail "adb install failed"
+            adb logcat -c || true
+            START_OUT=$(adb shell am start -W -n "$PKG/$ACT") || fail "am start failed"
+            echo "$START_OUT"
+            echo "$START_OUT" | grep -qi "error\|exception" && fail "am start reported error"
             sleep 8
-            adb shell screencap -p /sdcard/screenshot.png
-            adb pull /sdcard/screenshot.png screenshot.png
-            adb shell uiautomator dump /sdcard/ui.xml || true
-            adb pull /sdcard/ui.xml ui.xml || true
-            adb logcat -d | tail -200 > logcat.txt || true
-            adb shell pidof "$PKG" > alive.txt || echo "process not running" > alive.txt
+            adb shell pidof "$PKG" > alive.txt || fail "process not running after launch (crash?)"
+            [ -s alive.txt ] || fail "empty pidof output"
+            adb logcat -d > logcat.txt || true
+            grep -q "FATAL EXCEPTION" logcat.txt && fail "FATAL EXCEPTION in logcat"
+            adb shell screencap -p /sdcard/screenshot.png || fail "screencap failed"
+            adb pull /sdcard/screenshot.png screenshot.png || fail "screenshot pull failed"
+            [ -s screenshot.png ] || fail "screenshot missing/empty"
+            SIZE=$(stat -c%s screenshot.png)
+            [ "$SIZE" -gt 10000 ] || fail "screenshot suspiciously small ($SIZE bytes, blank screen?)"
+            adb shell uiautomator dump /sdcard/ui.xml || fail "uiautomator dump failed"
+            adb pull /sdcard/ui.xml ui.xml || fail "ui.xml pull failed"
+            [ -s ui.xml ] || fail "ui.xml missing/empty"
+            grep -q "$PKG" ui.xml || fail "package $PKG not in ui.xml (app not foreground?)"
+            adb shell pidof "$PKG" > alive.txt || fail "process died during evidence capture"
+            echo "EMULATOR GATE PASS"
       - name: Upload evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: emulator-evidence
-          if-no-files-found: warn
+          if-no-files-found: error
           path: |
             screenshot.png
             ui.xml
