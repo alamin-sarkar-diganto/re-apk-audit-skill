@@ -26,7 +26,7 @@ emulator screenshots.**
 [![UI](https://img.shields.io/badge/UI-clean%20%C2%B7%20minimal%20%C2%B7%20professional-121216?style=flat-square)](#)
 [![Match](https://img.shields.io/badge/feature%20match-target%2C%20not%20a%20guarantee-FF5A3C?style=flat-square)](#)
 [![Ads](https://img.shields.io/badge/ads-none-22c55e?style=flat-square)](#)
-[![License](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](#)
+[![License](https://img.shields.io/badge/license-use--only%20(proprietary)-blue?style=flat-square)](#)
 [![Stars](https://img.shields.io/github/stars/alamin-sarkar-diganto/re-apk-audit-skill?style=flat-square&color=FF5A3C)](https://github.com/alamin-sarkar-diganto/re-apk-audit-skill/stargazers)
 [![Forks](https://img.shields.io/github/forks/alamin-sarkar-diganto/re-apk-audit-skill?style=flat-square&color=7C3AED)](https://github.com/alamin-sarkar-diganto/re-apk-audit-skill/forks)
 [![Last commit](https://img.shields.io/github/last-commit/alamin-sarkar-diganto/re-apk-audit-skill?style=flat-square&color=22c55e)](https://github.com/alamin-sarkar-diganto/re-apk-audit-skill/commits/main)
@@ -464,7 +464,7 @@ re-apk-audit-skill/
 │   └── workflows/snake.yml  # Contribution snake animation
 ├── tools.lock               # Pinned jadx/apktool/kotlinc/bundletool versions
 ├── CONTRIBUTING.md          # How to contribute
-├── LICENSE                  # MIT
+├── LICENSE                  # Use-only (proprietary)
 └── README.md                # This file
 ```
 
@@ -521,7 +521,7 @@ re-apk-audit-skill/
 
 ## License
 
-MIT — use it, fork it, improve it. See [LICENSE](LICENSE).
+**Use-only (proprietary, source-available).** You may use this skill as-is, including for commercial work. You may not copy, modify, redistribute, or create derivative works from it without prior written permission. See [LICENSE](LICENSE).
 
 <div align="center">
 
